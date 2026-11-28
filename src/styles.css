@@ -780,8 +780,8 @@ body.pays-ouvert .coin-bas-droite {
 
 .bandeau-logo[hidden] { display: none; }
 
-/* Le logo de l'église se touche pour revenir à l'écran d'accueil (main.js) */
-.bandeau-logo { cursor: pointer; }
+/* Le bandeau se touche pour revenir à l'écran d'accueil (main.js) */
+.bandeau { cursor: pointer; }
 
 /* La phrase tient sur deux lignes au plus */
 .bandeau-phrase {

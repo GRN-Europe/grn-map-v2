@@ -133,9 +133,9 @@ function passerEnVeille() {
   borne.changerEtat('veille');
 }
 
-// Toucher le logo de l'église dans le bandeau ramène à l'écran d'accueil (diaporama)
+// Toucher le bandeau de l'église (logo ou phrase) ramène à l'écran d'accueil (diaporama)
 // (demande de GRN Europe, 2026-11-28). Sur l'écran d'accueil, il ne fait rien de plus.
-document.getElementById('bandeau-logo').addEventListener('click', () => {
+document.getElementById('bandeau').addEventListener('click', () => {
   if (!veille.estVisible()) passerEnVeille();
 });
 

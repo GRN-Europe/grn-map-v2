@@ -40,7 +40,7 @@
   un pays ouvre son panneau, une langue ouvre directement son QR code.
 - Bandeau d'accueil : bande blanche de 120 px en haut (agrandie à la demande de GRN Europe) (bordure orange), logo à gauche de la phrase ;
   la carte, le panneau d'un pays et l'écran de veille se placent dessous.
-  Toucher le logo de l'église (bandeau) ramène à l'écran d'accueil (passerEnVeille, main.js).
+  Toucher le bandeau (logo ou phrase) ramène à l'écran d'accueil (passerEnVeille, main.js).
   Police de la phrase (2026-11-28, pour Nouvel Impact dont les diapositives sont en Montserrat/Inter) :
   réglage « Police de la phrase » = habituelle (défaut) / Montserrat 800 / Inter 600 ; polices libres
   @fontsource (latin seulement), enregistrées hors ligne (woff2 dans globPatterns de vite.config.js). « Valeurs par défaut »
