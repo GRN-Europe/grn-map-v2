@@ -14,7 +14,7 @@ export default {
     asie: 'Asie',
     ameriques: 'Amériques',
     oceanie: 'Océanie',
-    titreCarte: 'GRN map · + de 6 700 langues',
+    titreCarteLangues: '+ de 6 700 langues',
     retourCarte: '↩ Retour à la carte',
     aucuneLangue: 'Aucune langue enregistrée pour ce pays.',
     diaspora: 'diaspora',
@@ -26,6 +26,7 @@ export default {
     fermerPanneau: 'Fermer le panneau',
     // Fenêtre du QR code
     scannez: 'Scannez avec votre téléphone pour écouter',
+    scannezSite: 'Scannez avec votre téléphone pour visiter notre site',
     ouvrirIci: 'Ouvrir ici',
     // Écran 5fish ({temps} est remplacé par m:ss, {n} par des secondes)
     retourDans: 'Retour à la carte dans {temps}',

@@ -53,7 +53,6 @@
           <button type="button" id="zoom-plus" data-texte-aria="zoomPlus">+</button>
           <button type="button" id="zoom-moins" data-texte-aria="zoomMoins">−</button>
         </div>
-        <p class="titre-carte" data-texte="titreCarte"></p>
       </div>
 
       <!-- En haut au centre : pastille blanche avec les onglets et la recherche -->
@@ -71,11 +70,16 @@
       </nav>
     </div>
 
-    <!-- En bas à gauche : logo GRN Europe, affiché en blanc. Simple image, sans lien : sur une borne,
-         un toucher ne doit pas faire quitter la map vers le site grneu.org (demande de Samuel, 2026-11-13) -->
-    <div class="logo-grn" role="img" data-texte-aria="logoAria">
-      <img class="logo-blanc" src="/logos/grn-europe.png" alt="">
-    </div>
+    <!-- En bas à gauche : logo GRN Europe en couleurs, et à côté « GRN map / + de 6 700 langues ».
+         Le toucher affiche le QR code du site grneu.org (comme pour une langue) : on ne quitte
+         jamais la map sur une borne (demande de Samuel, 2026-11-13 et 2026-11-28) -->
+    <button class="logo-grn" id="logo-grn" type="button" data-texte-aria="logoAria">
+      <img class="logo-grn-image" src="/logos/grn-europe.png" alt="">
+      <span class="titre-carte">
+        <strong>GRN map</strong>
+        <span data-texte="titreCarteLangues"></span>
+      </span>
+    </button>
 
     <!-- En bas à droite : plein écran et réglages -->
     <div class="coin-bas-droite">
@@ -116,7 +120,8 @@
       <h2 id="qr-langue"></h2>
       <p class="qr-pays" id="qr-pays"></p>
       <div class="qr-grand" id="qr-code"></div>
-      <p data-texte="scannez"></p>
+      <p id="qr-consigne-ecoute" data-texte="scannez"></p>
+      <p id="qr-consigne-site" data-texte="scannezSite" hidden></p>
       <div class="boutons">
         <button class="bouton-secondaire" id="qr-fermer" type="button" data-texte="fermer"></button>
         <button class="bouton-principal" id="qr-ouvrir-ici" type="button" data-texte="ouvrirIci"></button>

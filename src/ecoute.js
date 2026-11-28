@@ -16,11 +16,16 @@ export function creerEcoute({ quand5fishOuvert, quandRetourCarte }) {
 
   // --- 1. Fenêtre du QR code ---------------------------------------------
 
+  // choix.siteGrn : QR code du site de GRN (logo en bas à gauche) ; il n'a pas de bouton
+  // « Ouvrir ici » : seul 5fish peut s'ouvrir sur la borne
   async function ouvrirQr(choix) {
     langueChoisie = choix;
     document.getElementById('qr-langue').textContent = choix.nomLangue;
     document.getElementById('qr-pays').textContent = choix.nomPays;
     document.getElementById('qr-code').innerHTML = await qrCodeSvg(choix.lien);
+    document.getElementById('qr-ouvrir-ici').hidden = Boolean(choix.siteGrn);
+    document.getElementById('qr-consigne-ecoute').hidden = Boolean(choix.siteGrn);
+    document.getElementById('qr-consigne-site').hidden = !choix.siteGrn;
     fenetreQr.hidden = false;
   }
 

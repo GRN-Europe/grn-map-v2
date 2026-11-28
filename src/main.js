@@ -202,6 +202,15 @@ const recherche = creerRecherche({
 
 document.getElementById('bouton-recherche').addEventListener('click', () => recherche.ouvrir());
 
+// --- Logo GRN en bas à gauche : QR code du site de GRN Europe ---------------
+
+document.getElementById('logo-grn').addEventListener('click', () => ecoute.ouvrirQr({
+  nomLangue: 'Global Recordings Network Europe',
+  nomPays: 'grneu.org',
+  lien: 'https://grneu.org',
+  siteGrn: true,
+}));
+
 // --- Démarrage -----------------------------------------------------------
 
 traduireLaPage();

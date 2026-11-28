@@ -14,7 +14,7 @@ export default {
     asie: 'Azië',
     ameriques: 'Amerika',
     oceanie: 'Oceanië',
-    titreCarte: 'GRN map · meer dan 6.700 talen',
+    titreCarteLangues: 'meer dan 6.700 talen',
     retourCarte: '↩ Terug naar de kaart',
     aucuneLangue: 'Voor dit land is geen taal geregistreerd.',
     diaspora: 'diaspora',
@@ -26,6 +26,7 @@ export default {
     fermerPanneau: 'Paneel sluiten',
     // Fenêtre du QR code
     scannez: 'Scan met uw telefoon om te luisteren',
+    scannezSite: 'Scan met uw telefoon om onze website te bezoeken',
     ouvrirIci: 'Hier openen',
     // Écran 5fish ({temps} est remplacé par m:ss, {n} par des secondes)
     retourDans: 'Terug naar de kaart over {temps}',

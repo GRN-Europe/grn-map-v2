@@ -69,8 +69,7 @@
   cartes arrondies côte à côte de même taille — à gauche une carte du monde miniature
   (orange sur bleu nuit), à droite l'image du diaporama (le texte est dans l'image) ;
   logo GRN blanc centré dessous ; bouton plein écran en bas à droite.
-- Carte (comme la v1) : plein écran ; en haut à gauche boutons + / − et « GRN map · + de 6 700
-  langues » (sans le nombre de pays) ; au centre pastille blanche avec les onglets et la loupe
+- Carte (comme la v1) : plein écran ; en haut à gauche boutons + / − (le titre est en bas à gauche depuis le 2026-11-28) ; au centre pastille blanche avec les onglets et la loupe
   de recherche ; en bas à gauche logo GRN ; en bas à droite plein écran et roue ⚙ des réglages.
 - La langue de la borne est choisie par l'église dans les réglages (liste déroulante, pas sur
   la carte). Langues : fr, en, de, es, it, pt (portugais d'Europe), nl. Les traductions de, es,
@@ -141,8 +140,10 @@
   #pays-original forçait le navigateur à recopier toutes les copies <use> du monde. Le panneau ne lit
   ni n'écrit scrollTop à la première ouverture (mise en page forcée) ; les lignes de la liste ont
   content-visibility: auto (Chine : 341 langues mises en page seulement à l'écran).
-- Logo GRN Europe en bas à gauche (2026-11-13) : simple image, plus de lien vers grneu.org
-  (un toucher sur une borne ne doit pas faire sortir de la map).
+- Logo GRN Europe en bas à gauche (2026-11-28) : logo en couleurs sans carré noir (léger fond blanc),
+  et à côté, en bleu GRN #005a7e, « GRN map » / « + de 6 700 langues » (texte titreCarteLangues, sans point).
+  Le toucher affiche le QR code de https://grneu.org dans la fenêtre QR (sans « Ouvrir ici », texte scannezSite) :
+  jamais de sortie de la map vers un site (2026-11-13).
 - Filet de sécurité hors ligne (2026-11-13) : après plusieurs publications rapprochées, Chrome a
   gardé une mémoire (service worker) qui servait une page pointant vers des fichiers disparus :
   page sans mise en forme, même après Cmd+Maj+R ; réparé par « Clear site data ». Protection : script
