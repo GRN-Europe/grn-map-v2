@@ -781,7 +781,9 @@ body.pays-ouvert .coin-bas-droite {
   color: var(--texte);
   font-size: 34px;
   font-weight: 700;
-  line-height: 1.2;
+  /* 1.35 et non 1.2 : sous Windows (police Segoe UI), le bas des « g », « p »… était coupé
+     par la limite de deux lignes (overflow: hidden). Deux lignes tiennent dans les 120 px. */
+  line-height: 1.35;
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
