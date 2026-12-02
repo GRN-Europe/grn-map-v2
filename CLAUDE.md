@@ -160,3 +160,14 @@
   à la fin de styles.css : panneau des langues en bas (--hauteur-panneau-pays, 2 colonnes), grande
   fenêtre QR, veille : diaporama 2/3 en haut sous le bandeau (images en entier, object-fit: contain), mini-carte 1/3 dessous. carte.js : fitHeight au-dessus du panneau,
   le pays touché se place au milieu de la partie visible. « Valeurs par défaut » garde l'orientation.
+- Mode léger (2026-12-02, pour l'Acer Iconia A16 Android, saccadé sur la vidéo de Samuel) : réglage
+  « Type d'appareil » = Ordinateur ou grand écran (défaut) / Tablette modeste ; ?leger=1 l'active aussi.
+  Changer ce réglage recharge la page ; « Valeurs par défaut » le garde. body.mode-leger + carte.js (leger) :
+  drapeaux SVG redessinés une fois en PNG 100 × 70 (blob) — c'était le plus lourd à chaque zoom ;
+  contours simplifiés (topojson-simplify, 50 % des points, petites îles gardées) ; carte débordant
+  d'un écran tout autour et pas de redessin après un simple glissement (simpleGlissement) ;
+  pas de couleur au toucher (:active), pas d'ombre des drapeaux, shape-rendering optimizeSpeed.
+  Mesure (Chrome sans GPU, CPU ×4) : image la plus longue 79 → 22 ms, dessin −85 %, pixellisation −55 %.
+  Branche à part « acer-16 » (demande de Samuel : ne pas toucher à la version des iiyama 27"/75" avec NUC),
+  adresse https://grn-map-v2-git-acer-16-grn-europe.vercel.app ; sur cette branche, le mode léger est
+  le réglage par défaut. essais et main n'ont pas ce mode.

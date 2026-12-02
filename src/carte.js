@@ -13,6 +13,7 @@ import { zoom, zoomIdentity, zoomTransform } from 'd3-zoom';
 import { select, pointer } from 'd3-selection';
 import 'd3-transition'; // permet les zooms animés (.transition())
 import { feature } from 'topojson-client';
+import { presimplify, simplify, quantile } from 'topojson-simplify';
 import monde from 'world-atlas/countries-50m.json';
 import { codeDuPays, nomDuPays } from './pays.js';
 import { langue } from './traductions.js';
@@ -101,15 +102,36 @@ function separerLOutreMer(entite) {
 }
 
 // Liste des pays de la carte (sans l'Antarctique, inutile ici)
-const PAYS = feature(monde, monde.objects.countries).features
-  .filter((entite) => entite.properties.name !== 'Antarctica')
-  .flatMap(separerLOutreMer);
+function listeDesPays(topologie) {
+  return feature(topologie, topologie.objects.countries).features
+    .filter((entite) => entite.properties.name !== 'Antarctica')
+    .flatMap(separerLOutreMer);
+}
+const PAYS_COMPLETS = listeDesPays(monde);
 
 // Codes à 2 lettres de tous les pays de la carte (utilisés par la recherche)
-export const CODES_PAYS = PAYS.map((p) => p.code).filter(Boolean);
+export const CODES_PAYS = PAYS_COMPLETS.map((p) => p.code).filter(Boolean);
 
-export function creerCarte({ svgElement, coucheDrapeaux, donnees, quandPaysTouche, quandMerTouchee }) {
+// MODE LÉGER (tablette modeste) : contours des pays simplifiés, avec beaucoup moins de points
+// à dessiner. On garde les points les plus importants de chaque contour (algorithme de
+// Visvalingam, topojson-simplify) ; chaque morceau de contour garde au moins deux points en
+// plus de ses extrémités, pour que les petites îles restent visibles et touchables.
+const PART_DES_POINTS_GARDES = 0.5; // 0,3 rendait les côtes anguleuses au zoom maximum
+function paysSimplifies() {
+  const topologie = presimplify(structuredClone(monde));
+  topologie.arcs.forEach((arc) => {
+    const interieurs = arc.slice(1, -1).sort((a, b) => b[2] - a[2]).slice(0, 2);
+    interieurs.forEach((point) => { point[2] = Infinity; });
+  });
+  // (quantile : poids minimum pour ne garder que cette part des points ; 80 000 → ~45 000 points)
+  return listeDesPays(simplify(topologie, quantile(topologie, PART_DES_POINTS_GARDES)));
+}
+
+export function creerCarte({
+  svgElement, coucheDrapeaux, donnees, quandPaysTouche, quandMerTouchee, leger = false,
+}) {
   const svg = select(svgElement);
+  const PAYS = leger ? paysSimplifies() : PAYS_COMPLETS;
 
   // Fluidité sur les tablettes modestes : pendant un geste (glisser, zoomer) ou une animation,
   // on ne redessine pas la carte à chaque image. On déplace et on agrandit l'image déjà dessinée
@@ -169,6 +191,9 @@ export function creerCarte({ svgElement, coucheDrapeaux, donnees, quandPaysTouch
     return { ...p, bouton, centre: centreDeLaPlusGrandePartie(p.entite), position: [0, 0], taille: 0, largeur: 0 };
   });
 
+  // Mode léger : les drapeaux deviennent de petites images toutes prêtes (voir plus bas)
+  if (leger) drapeauxEnImages(drapeaux);
+
   // Gestion du zoom et du déplacement au doigt
   let transformationDessinee = null; // zoom de la carte telle qu'elle est dessinée (null = jamais)
   let drapeauxAJour = true;          // drapeaux placés pour le zoom dessiné ?
@@ -209,12 +234,26 @@ export function creerCarte({ svgElement, coucheDrapeaux, donnees, quandPaysTouch
     return true;
   }
 
-  // Pendant un geste : on déplace et agrandit l'image déjà dessinée, sans la redessiner
-  function deplacerLImage(transformation) {
+  // Décalage et agrandissement d'une transformation par rapport à l'image dessinée
+  function ecartAvecLImage(transformation) {
     const t0 = transformationDessinee;
     const echelle = transformation.k / t0.k;
-    const dx = transformation.x - t0.x * echelle;
-    const dy = transformation.y - t0.y * echelle;
+    return { echelle, dx: transformation.x - t0.x * echelle, dy: transformation.y - t0.y * echelle };
+  }
+
+  // Vrai si la carte a seulement glissé (même zoom), d'au plus 3/4 d'écran depuis le dernier
+  // dessin : l'image dessinée (qui déborde d'un écran tout autour en mode léger) couvre encore
+  // tout l'écran, et les drapeaux, déplacés avec elle, sont à leur place.
+  function simpleGlissement(transformation) {
+    if (!transformationDessinee || !drapeauxAJour) return false;
+    const { echelle, dx, dy } = ecartAvecLImage(transformation);
+    return Math.abs(echelle - 1) < 0.001
+      && Math.abs(dx) < 0.75 * largeur && Math.abs(dy) < 0.75 * hauteur;
+  }
+
+  // Pendant un geste : on déplace et agrandit l'image déjà dessinée, sans la redessiner
+  function deplacerLImage(transformation) {
+    const { echelle, dx, dy } = ecartAvecLImage(transformation);
     const css = `translate(${dx}px, ${dy}px) scale(${echelle})`;
     svgElement.style.transform = css;
     coucheDrapeaux.style.transform = css;
@@ -232,6 +271,9 @@ export function creerCarte({ svgElement, coucheDrapeaux, donnees, quandPaysTouch
       else if (!redessinerSiVides(evenement.transform)) deplacerLImage(evenement.transform);
     })
     .on('end', (evenement) => {
+      // Mode léger : après un simple glissement (sans zoom), l'image déplacée est déjà nette
+      // et couvre encore l'écran : on ne la redessine pas (c'est le plus long pour la tablette)
+      if (leger && simpleGlissement(evenement.transform)) return;
       dessiner(evenement.transform); // fin du geste ou de l'animation : carte nette
     });
   zoneGestes.call(comportementZoom);
@@ -314,8 +356,11 @@ export function creerCarte({ svgElement, coucheDrapeaux, donnees, quandPaysTouch
     mesurerPanneau();
     // La carte déborde d'un écran à gauche et à droite (voir plus haut) : mêmes coordonnées,
     // de -largeur à 2 × largeur
-    svg.attr('viewBox', `${-largeur} 0 ${3 * largeur} ${hauteur}`);
-    svgElement.style.transformOrigin = `${largeur}px 0`; // le coin de l'écran, dans la carte
+    // Mode léger : elle déborde aussi d'un écran en haut et en bas (styles.css), pour pouvoir
+    // glisser dans tous les sens sans redessiner (voir simpleGlissement)
+    const margeHaut = leger ? hauteur : 0;
+    svg.attr('viewBox', `${-largeur} ${-margeHaut} ${3 * largeur} ${hauteur + 2 * margeHaut}`);
+    svgElement.style.transformOrigin = `${largeur}px ${margeHaut}px`; // le coin de l'écran, dans la carte
 
     const toutLeMonde = { type: 'FeatureCollection', features: PAYS.map((p) => p.entite) };
 
@@ -481,6 +526,60 @@ export function creerCarte({ svgElement, coucheDrapeaux, donnees, quandPaysTouch
   return {
     allerA, zoomer, selectionnerPays, montrerAGaucheDuPanneau, traduire, redimensionner: ajusterTaille,
   };
+}
+
+// MODE LÉGER : les drapeaux de flag-icons sont des dessins (SVG). À chaque zoom, leur taille
+// change et la tablette doit redessiner les ~250 drapeaux, certains très détaillés (armoiries) :
+// c'était de loin le plus long (mesure : 260 ms de dessin pour quelques zooms, 13 ms sans eux).
+// Ici, chaque drapeau est dessiné une seule fois en petite image PNG de 100 × 70 px, que la
+// tablette se contente ensuite d'agrandir ou de réduire. Fait après le démarrage, par lots,
+// sans bloquer la carte. (Des <canvas> posés dans la page coûtaient cher autrement : un calque
+// par drapeau à recomposer à chaque image du geste.)
+const IMAGE_DRAPEAU = { largeur: 100, hauteur: 70 }; // format 20 × 14 de la v1
+
+async function drapeauxEnImages(drapeaux) {
+  // Adresses des dessins, toutes lues d'abord (les lire entre deux changements
+  // obligerait le navigateur à recalculer les styles de la page à chaque drapeau)
+  const aConvertir = drapeaux.map(({ bouton }) => {
+    const dessin = bouton.firstElementChild;
+    // url("…") : l'adresse peut contenir des parenthèses (petits drapeaux inclus en « data: »)
+    const adresse = getComputedStyle(dessin).backgroundImage.match(/^url\("(.*)"\)$/s)?.[1];
+    return { dessin, adresse: adresse?.replace(/\\(.)/g, '$1') };
+  });
+  // Par lots de 30 : les images d'un lot sont préparées ensemble, puis posées en une fois
+  for (let debut = 0; debut < aConvertir.length; debut += 30) {
+    const lot = aConvertir.slice(debut, debut + 30);
+    const images = await Promise.all(lot.map(({ adresse }) => imageDuDrapeau(adresse)));
+    lot.forEach(({ dessin }, i) => {
+      if (images[i]) dessin.style.backgroundImage = `url("${images[i]}")`;
+    });
+  }
+}
+
+// Dessine un drapeau (SVG) en petite image PNG et renvoie son adresse (blob:…) ;
+// null s'il est illisible (le dessin d'origine reste alors en place)
+async function imageDuDrapeau(adresse) {
+  if (!adresse) return null;
+  const image = new Image();
+  image.src = adresse;
+  try {
+    // (au plus 3 s : une image qui ne se prépare jamais ne doit pas bloquer les suivantes)
+    await Promise.race([image.decode(), new Promise((_, refuser) => { setTimeout(refuser, 3000); })]);
+  } catch {
+    return null;
+  }
+  // Les drapeaux de flag-icons sont au format 4 × 3 : on les dessine sur toute la largeur,
+  // un peu rognés en haut et en bas (comme « background-size: cover »). On donne seulement la
+  // place d'arrivée : ces dessins n'ont pas toujours de taille propre (naturalWidth = 0).
+  const toile = document.createElement('canvas');
+  toile.width = IMAGE_DRAPEAU.largeur;
+  toile.height = IMAGE_DRAPEAU.hauteur;
+  const hauteurDessin = IMAGE_DRAPEAU.largeur * 0.75;
+  toile.getContext('2d').drawImage(
+    image, 0, (IMAGE_DRAPEAU.hauteur - hauteurDessin) / 2, IMAGE_DRAPEAU.largeur, hauteurDessin,
+  );
+  const png = await new Promise((resoudre) => { toile.toBlob(resoudre, 'image/png'); });
+  return png ? URL.createObjectURL(png) : null;
 }
 
 // Pour un pays en plusieurs morceaux (îles, territoires d'outre-mer),

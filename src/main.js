@@ -41,6 +41,14 @@ function appliquerOrientation() {
 }
 appliquerOrientation();
 
+// Mode léger pour les tablettes modestes (réglage « Type d'appareil », demande de GRN Europe
+// pour l'Acer Android 16") : carte plus simple à dessiner (carte.js) et sans effets coûteux
+// (styles.css, « Mode léger »). ?leger=1 dans l'adresse l'active aussi, pour comparer sans
+// changer les réglages. Il ne change qu'au rechargement de la page.
+const MODE_LEGER = reglages.appareil === 'leger'
+  || new URLSearchParams(window.location.search).get('leger') === '1';
+document.body.classList.toggle('mode-leger', MODE_LEGER);
+
 // --- Carte ---------------------------------------------------------------
 
 const carte = creerCarte({
@@ -49,6 +57,7 @@ const carte = creerCarte({
   donnees,
   quandPaysTouche: (code) => ouvrirPays(code),
   quandMerTouchee: () => fermerPays(), // toucher la mer ferme le panneau du pays
+  leger: MODE_LEGER,
 });
 
 quandLaLangueChange(() => carte.traduire());
@@ -173,6 +182,11 @@ function ouvrirPays(code) {
 const ecranReglages = creerEcranReglages({
   donnees,
   quandEnregistre: (nouveaux) => {
+    // Le mode léger se choisit au démarrage (dessin de la carte) : on recharge la page
+    if (nouveaux.appareil !== reglages.appareil) {
+      window.location.reload();
+      return;
+    }
     reglages = nouveaux;
     appliquerOrientation();
     carte.redimensionner(); // la place du panneau des langues a pu changer

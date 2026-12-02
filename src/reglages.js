@@ -102,6 +102,7 @@ export function creerEcranReglages({ donnees, quandEnregistre, quandDiaporamaCha
   function remplirFormulaire(reglages) {
     listeLangues.value = reglages.langue;
     formulaire.elements.orientation.value = reglages.orientation;
+    formulaire.elements.appareil.value = reglages.appareil;
     Object.keys(LIMITES).forEach((cle) => {
       formulaire.elements[cle].value = reglages[cle];
     });
@@ -132,6 +133,7 @@ export function creerEcranReglages({ donnees, quandEnregistre, quandDiaporamaCha
       ...lireReglages(),
       langue: listeLangues.value,
       orientation: formulaire.elements.orientation.value === 'vertical' ? 'vertical' : 'horizontal',
+      appareil: formulaire.elements.appareil.value === 'leger' ? 'leger' : 'normal',
     };
     Object.entries(LIMITES).forEach(([cle, { min, max }]) => {
       const valeur = Math.round(Number(formulaire.elements[cle].value));
@@ -167,11 +169,12 @@ export function creerEcranReglages({ donnees, quandEnregistre, quandDiaporamaCha
 
   document.getElementById('reglages-defaut').addEventListener('click', () => {
     // « Valeurs par défaut » remet la langue et les durées ;
-    // le code de l'église, son bandeau d'accueil et l'orientation de l'écran sont conservés
+    // le code de l'église, son bandeau d'accueil, l'orientation et le type d'appareil sont conservés
     const actuels = reglagesDuFormulaire();
     remplirFormulaire({
       ...REGLAGES_PAR_DEFAUT,
       orientation: actuels.orientation,
+      appareil: actuels.appareil,
       empreinteCode: actuels.empreinteCode,
       bandeauActif: actuels.bandeauActif,
       bandeauLogo: actuels.bandeauLogo,

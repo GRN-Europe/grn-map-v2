@@ -18,6 +18,8 @@ export const CODE_DE_SECOURS = 'GRNMAP';
 export const REGLAGES_PAR_DEFAUT = {
   langue: 'fr',
   orientation: 'horizontal', // 'horizontal' (écran en paysage) ou 'vertical' (écran debout)
+  // Branche acer-16 (tablette Acer 16" Android) : mode léger par défaut
+  appareil: 'leger',       // 'normal' ou 'leger' (tablette modeste : mode léger, voir main.js)
   dureeImage: 20,          // secondes par image du diaporama
   inactivite: 180,         // secondes sans toucher avant le retour au diaporama
   retour5fish: 180,        // secondes avant le retour à la carte depuis 5fish (0 = jamais)

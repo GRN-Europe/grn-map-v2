@@ -1322,3 +1322,22 @@ body.ecran-vertical .diapo { object-fit: contain; }
 body.ecran-vertical .veille-logo .logo-blanc { width: 180px; }
 
 body.ecran-vertical .bulle-invitation { font-size: clamp(14px, 2.55vw, 34px); }
+
+/* --- Mode léger (tablette modeste, réglage « Appareil ») -------------------------
+   Sur une tablette Android modeste, chaque changement de la carte oblige à redessiner
+   une très grande image (la carte fait 3 écrans de large). On évite donc ce qui la fait
+   redessiner pour rien, et les effets coûteux (ombres, flous, animations sans fin). */
+
+/* Pas de changement de couleur du pays sous le doigt : au début de chaque glissement,
+   toute la carte (et ses copies) était redessinée */
+body.mode-leger .pays path:active { fill: var(--terre); }
+
+/* Dessin des contours sans lissage des bords : beaucoup plus rapide */
+body.mode-leger .zoom-carte { shape-rendering: optimizeSpeed; }
+
+/* La carte déborde aussi d'un écran en haut et en bas : un simple glissement ne demande
+   plus de redessiner la carte (carte.js, simpleGlissement) */
+body.mode-leger #carte { top: -100%; height: 300%; }
+
+/* Drapeaux sans ombre (250 ombres à redessiner à chaque zoom) */
+body.mode-leger .drapeau .fi { box-shadow: none; }
