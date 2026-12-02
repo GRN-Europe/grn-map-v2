@@ -38,6 +38,10 @@
 - Toucher la mer (hors des pays) ferme le panneau du pays sélectionné (demande de GRN Europe).
 - Recherche (loupe, comme en v1) : pays (nom dans la langue de la borne ou en anglais) et langues ;
   un pays ouvre son panneau, une langue ouvre directement son QR code.
+  Noms alternatifs (2026-11-30, accord de Samuel, ILT et directeur Europe) : liste « autres » de chaque
+  langue dans 5fish.json (~41 000 noms), lue sur la page publique https://fivefish.org/search?s=a…z
+  (scripts/noms-alternatifs-5fish.mjs, lancé aussi à la fin de mettre-a-jour-5fish.mjs). Trouvée par un
+  autre nom, la langue s'affiche « Pulaar (Peul) ». Noms simplifiés préparés une fois (recherche.js).
 - Bandeau d'accueil : bande blanche de 120 px en haut (agrandie à la demande de GRN Europe) (bordure orange), logo à gauche de la phrase ;
   la carte, le panneau d'un pays et l'écran de veille se placent dessous.
   Toucher le bandeau (logo ou phrase) ramène à l'écran d'accueil (passerEnVeille, main.js).

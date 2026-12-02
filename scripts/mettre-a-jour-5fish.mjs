@@ -128,4 +128,7 @@ writeFileSync(DESTINATION, JSON.stringify({
 
 const couples = Object.values(resultatPays).reduce((n, p) => n + p.langues.length + p.diaspora.length, 0);
 console.log(`Terminé : ${nombrePays} pays, ${nombreLangues} langues, ${couples} couples langue-pays.`);
-console.log('Prochaine étape : envoyer la modification avec GitHub Desktop.');
+
+// --- 4. Noms alternatifs des langues (pour la loupe) --------------------------
+console.log('Noms alternatifs des langues…');
+await import('./noms-alternatifs-5fish.mjs');

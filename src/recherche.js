@@ -4,6 +4,9 @@
 // - toucher une langue ouvre directement son QR code.
 // La recherche ignore les majuscules et les accents (« eglise » trouve « Église »),
 // et cherche les noms de pays dans la langue de la borne ET en anglais.
+// Les langues se trouvent aussi par leurs noms alternatifs (« Peul » → Pulaar), venus de 5fish
+// (liste « autres » de 5fish.json, voir scripts/noms-alternatifs-5fish.mjs) : le résultat
+// s'affiche alors « Pulaar (Peul) ».
 
 import { texte, langue } from './traductions.js';
 import { nomDuPays, lienFivefish } from './pays.js';
@@ -35,6 +38,19 @@ export function creerRecherche({ donnees, quandPaysChoisi, quandLangueChoisie })
     const liste = [...(paysNatifs[codeLangue] ?? []), ...(paysDiaspora[codeLangue] ?? [])];
     if (liste.length > 0) paysDeLaLangue[codeLangue] = liste;
   });
+
+  // Noms simplifiés des langues, préparés une seule fois (à la première recherche) :
+  // environ 48 000 noms avec les noms alternatifs, trop pour les recalculer à chaque lettre tapée
+  // sur une tablette modeste
+  let index = null;
+  function indexDesLangues() {
+    index ??= Object.keys(paysDeLaLangue).map((code) => ({
+      code,
+      nomAnglais: simplifier(donnees.langues[code].nom.en ?? ''),
+      autres: (donnees.langues[code].autres ?? []).map((nom) => ({ nom, simple: simplifier(nom) })),
+    }));
+    return index;
+  }
 
   function nomDeLangue(codeLangue) {
     const noms = donnees.langues[codeLangue].nom;
@@ -70,11 +86,30 @@ export function creerRecherche({ donnees, quandPaysChoisi, quandLangueChoisie })
       .filter(({ nom, nomAnglais }) => correspond(nom) || correspond(nomAnglais))
       .map((p) => ({ type: 'pays', ...p, score: Math.min(score(p.nom), score(p.nomAnglais)) }));
 
-    const langues = Object.keys(donnees.langues)
-      .filter((code) => paysDeLaLangue[code]) // seulement les langues rattachées à un pays
-      .map((code) => ({ code, nom: nomDeLangue(code), nomAnglais: donnees.langues[code].nom.en ?? '' }))
-      .filter(({ nom, nomAnglais }) => correspond(nom) || correspond(nomAnglais))
-      .map((l) => ({ type: 'langue', ...l, score: Math.min(score(l.nom), score(l.nomAnglais)) }));
+    // Langues rattachées à un pays : d'abord par leur nom, sinon par un nom alternatif
+    const langues = [];
+    indexDesLangues().forEach((entree) => {
+      const nom = nomDeLangue(entree.code);
+      const nomSimple = simplifier(nom);
+      if (nomSimple.includes(cherche) || entree.nomAnglais.includes(cherche)) {
+        const debut = nomSimple.startsWith(cherche) || entree.nomAnglais.startsWith(cherche);
+        langues.push({ type: 'langue', code: entree.code, nom, score: debut ? 0 : 1 });
+        return;
+      }
+      // Nom alternatif : de préférence un nom qui commence par le texte tapé
+      const trouve = entree.autres.find((autre) => autre.simple.startsWith(cherche))
+        ?? entree.autres.find((autre) => autre.simple.includes(cherche));
+      if (trouve) {
+        langues.push({
+          type: 'langue',
+          code: entree.code,
+          nom,
+          autreNom: trouve.nom,
+          // après les noms principaux qui commencent pareil
+          score: trouve.simple.startsWith(cherche) ? 0.5 : 1.5,
+        });
+      }
+    });
 
     return [...pays, ...langues]
       .sort((a, b) => a.score - b.score || a.nom.localeCompare(b.nom))
@@ -133,8 +168,11 @@ export function creerRecherche({ donnees, quandPaysChoisi, quandLangueChoisie })
         });
       }
 
-      // Nom inséré comme texte (et non comme HTML) par précaution
-      bouton.querySelector('strong').textContent = resultat.nom;
+      // Nom inséré comme texte (et non comme HTML) par précaution ;
+      // trouvé par un nom alternatif : « Pulaar (Peul) »
+      bouton.querySelector('strong').textContent = resultat.autreNom
+        ? `${resultat.nom} (${resultat.autreNom})`
+        : resultat.nom;
       element.appendChild(bouton);
       liste.appendChild(element);
     });

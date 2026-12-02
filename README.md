@@ -96,6 +96,12 @@ pause d'une seconde entre chaque page. Si le site 5fish a changé et que le scri
 pays ou de langues, il s'arrête sans rien modifier. Ensuite, envoyer la modification avec GitHub
 Desktop. La date de mise à jour s'affiche dans les réglages de la borne.
 
+À la fin, le script lance aussi `scripts/noms-alternatifs-5fish.mjs` (environ 1 minute), qui
+ajoute les **noms alternatifs** des langues (« Peul » pour Pulaar, « Castilian » pour l'espagnol…)
+lus sur la page publique de recherche de 5fish (https://fivefish.org/search?s=a, …, une page par
+lettre). La loupe de la carte les trouve aussi. Ce script peut se lancer seul :
+`node scripts/noms-alternatifs-5fish.mjs`.
+
 (Solution de secours : `node scripts/importer-donnees-v1.mjs` reprend la copie des données de la v1.)
 
 Format du fichier :
@@ -104,7 +110,7 @@ Format du fichier :
 {
   "source": "fivefish.org",
   "miseAJour": "2026-09-29",
-  "langues": { "23": { "nom": { "en": "French" }, "lien": "https://fivefish.org/{pays}/23?language=French" } },
+  "langues": { "23": { "nom": { "en": "French" }, "autres": ["Français", "…"], "lien": "https://fivefish.org/{pays}/23?language=French" } },
   "pays":    { "FR": { "langues": ["23", "…"], "diaspora": ["…"] } }
 }
 ```
