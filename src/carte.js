@@ -225,6 +225,11 @@ export function creerCarte({
   function redessinerSiVides(transformation) {
     const echelle = transformation.k / transformationDessinee.k;
     if (echelle >= ECHELLE_AVANT_REDESSIN) return false;
+    // Mode léger : l'image déborde d'un écran tout autour ; tant qu'elle couvre encore l'écran,
+    // on ne redessine pas. Sur l'Acer, ces redessins en cours de geste faisaient avancer le
+    // dézoom « par étapes » (vidéo de Samuel, 2026-12-02) : il se fait maintenant d'un seul
+    // mouvement, et la carte n'est redessinée qu'à la fin (ou si un vide allait apparaître).
+    if (leger && imageCouvreLEcran(transformation)) return false;
     const maintenant = performance.now();
     if (maintenant - dernierRedessinEnCours < DELAI_ENTRE_REDESSINS) return false;
     dernierRedessinEnCours = maintenant;
@@ -232,6 +237,14 @@ export function creerCarte({
     drapeauxAJour = false;
     coucheDrapeaux.style.opacity = '0';
     return true;
+  }
+
+  // Mode léger : l'image dessinée (de -1 à +2 écrans en largeur et en hauteur), une fois
+  // déplacée et réduite, couvre-t-elle encore tout l'écran ?
+  function imageCouvreLEcran(transformation) {
+    const { echelle, dx, dy } = ecartAvecLImage(transformation);
+    return -largeur * echelle + dx <= 0 && 2 * largeur * echelle + dx >= largeur
+      && -hauteur * echelle + dy <= 0 && 2 * hauteur * echelle + dy >= hauteur;
   }
 
   // Décalage et agrandissement d'une transformation par rapport à l'image dessinée

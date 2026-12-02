@@ -171,3 +171,6 @@
   Branche à part « acer-16 » (demande de Samuel : ne pas toucher à la version des iiyama 27"/75" avec NUC),
   adresse https://grn-map-v2-git-acer-16-grn-europe.vercel.app ; sur cette branche, le mode léger est
   le réglage par défaut. essais et main n'ont pas ce mode.
+  Dézoom « par étapes » sur l'Acer (2026-12-02) : en mode léger, pas de redessin pendant le dézoom tant que
+  l'image (qui déborde d'un écran tout autour) couvre encore l'écran (imageCouvreLEcran) ; de l'Europe au
+  monde entier : 1 redessin pendant le geste au lieu d'un toutes les 150 ms.
