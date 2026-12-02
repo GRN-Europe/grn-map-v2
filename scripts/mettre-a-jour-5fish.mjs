@@ -132,3 +132,5 @@ console.log(`Terminé : ${nombrePays} pays, ${nombreLangues} langues, ${couples}
 // --- 4. Noms alternatifs des langues (pour la loupe) --------------------------
 console.log('Noms alternatifs des langues…');
 await import('./noms-alternatifs-5fish.mjs');
+// Puis les noms des langues dans les autres langues de la borne (environ 35 minutes)
+await import('./noms-traduits-5fish.mjs');

@@ -42,6 +42,10 @@
   langue dans 5fish.json (~41 000 noms), lue sur la page publique https://fivefish.org/search?s=a…z
   (scripts/noms-alternatifs-5fish.mjs, lancé aussi à la fin de mettre-a-jour-5fish.mjs). Trouvée par un
   autre nom, la langue s'affiche « Pulaar (Peul) ». Noms simplifiés préparés une fois (recherche.js).
+  Noms traduits (2026-12-02, accord de Samuel) : nom de chaque langue dans fr/de/es/it/pt/nl quand 5fish
+  le traduit (page pays avec ?ui=, scripts/noms-traduits-5fish.mjs, lancé aussi par mettre-a-jour-5fish.mjs) ;
+  sinon nom anglais. Le panneau d'un pays trie les langues selon le nom affiché (Intl.Collator) ;
+  la loupe cherche le nom traduit et le nom anglais.
 - Bandeau d'accueil : bande blanche de 120 px en haut (agrandie à la demande de GRN Europe) (bordure orange), logo à gauche de la phrase ;
   la carte, le panneau d'un pays et l'écran de veille se placent dessous.
   Toucher le bandeau (logo ou phrase) ramène à l'écran d'accueil (passerEnVeille, main.js).
