@@ -102,6 +102,12 @@ lus sur la page publique de recherche de 5fish (https://fivefish.org/search?s=a,
 lettre). La loupe de la carte les trouve aussi. Ce script peut se lancer seul :
 `node scripts/noms-alternatifs-5fish.mjs`.
 
+Puis il lance `scripts/noms-traduits-5fish.mjs` (environ 35 minutes), qui ajoute le **nom des
+langues dans les autres langues de la borne** (« Arabe Marocain » pour « Arabic, Moroccan »…),
+lu sur la page de chaque pays affichée dans une autre langue (https://fivefish.org/fr?ui=de).
+5fish ne traduit pas tous les noms : sinon la carte affiche le nom anglais. Ce script peut se
+lancer seul : `node scripts/noms-traduits-5fish.mjs`.
+
 (Solution de secours : `node scripts/importer-donnees-v1.mjs` reprend la copie des données de la v1.)
 
 Format du fichier :
@@ -110,7 +116,7 @@ Format du fichier :
 {
   "source": "fivefish.org",
   "miseAJour": "2026-09-29",
-  "langues": { "23": { "nom": { "en": "French" }, "autres": ["Français", "…"], "lien": "https://fivefish.org/{pays}/23?language=French" } },
+  "langues": { "23": { "nom": { "en": "French", "fr": "Français", "de": "…" }, "autres": ["Français", "…"], "lien": "https://fivefish.org/{pays}/23?language=French" } },
   "pays":    { "FR": { "langues": ["23", "…"], "diaspora": ["…"] } }
 }
 ```

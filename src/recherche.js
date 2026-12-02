@@ -90,7 +90,10 @@ export function creerRecherche({ donnees, quandPaysChoisi, quandLangueChoisie })
     const langues = [];
     indexDesLangues().forEach((entree) => {
       const nom = nomDeLangue(entree.code);
-      const nomSimple = simplifier(nom);
+      // Nom dans la langue de la borne (« Arabe Marocain »), simplifié une seule fois par langue
+      entree.nomSimple ??= {};
+      entree.nomSimple[langue()] ??= simplifier(nom);
+      const nomSimple = entree.nomSimple[langue()];
       if (nomSimple.includes(cherche) || entree.nomAnglais.includes(cherche)) {
         const debut = nomSimple.startsWith(cherche) || entree.nomAnglais.startsWith(cherche);
         langues.push({ type: 'langue', code: entree.code, nom, score: debut ? 0 : 1 });

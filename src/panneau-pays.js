@@ -95,6 +95,13 @@ export function creerPanneauPays({ donnees, quandLangueChoisie, quandFerme }) {
     return noms[langue()] ?? noms.en;
   }
 
+  // Les données sont rangées selon les noms anglais ; une fois traduits (« Allemand » pour
+  // « German »), les noms sont remis dans l'ordre alphabétique de la langue de la borne
+  function trierParNom(codes) {
+    const ordre = new Intl.Collator(langue());
+    return [...codes].sort((a, b) => ordre.compare(nomDeLangue(a), nomDeLangue(b)));
+  }
+
   // Lien de la langue dans CE pays (par ex. le français en France)
   function lien(codeLangue) {
     return lienFivefish(donnees.langues[codeLangue].lien, paysOuvert);
@@ -148,10 +155,11 @@ export function creerPanneauPays({ donnees, quandLangueChoisie, quandFerme }) {
     // La case diaspora n'apparaît que si le pays a des langues diaspora
     zoneCaseDiaspora.hidden = infos.diaspora.length === 0;
 
-    // Langues du pays, puis (si la case est cochée) langues diaspora
-    const lignes = infos.langues.map((code) => ({ code, diaspora: false }));
+    // Langues du pays, puis (si la case est cochée) langues diaspora,
+    // chaque groupe dans l'ordre alphabétique des noms affichés
+    const lignes = trierParNom(infos.langues).map((code) => ({ code, diaspora: false }));
     if (caseDiaspora.checked) {
-      infos.diaspora.forEach((code) => lignes.push({ code, diaspora: true }));
+      trierParNom(infos.diaspora).forEach((code) => lignes.push({ code, diaspora: true }));
     }
 
     if (lignes.length === 0) {
