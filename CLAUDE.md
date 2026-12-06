@@ -94,6 +94,12 @@
   Népalais (ne) ajouté aussi le 2026-12-06 à la demande de Samuel : menus et pays en népalais
   (Intl.DisplayNames), noms des langues en anglais (5fish ne les traduit pas en népalais).
   Les autres langues de 5fish (polonais, roumain…) : plus tard, à la demande d'une église.
+- Nom natif sous le nom d'une langue (2026-12-06, idée de Samuel) : « Arabe » puis « العربية » en
+  petit dessous (panneau d'un pays, .nom-natif). Champ « natif » de 5fish.json, calculé sans internet
+  par scripts/noms-natifs.mjs depuis la liste CLDR de Node (Intl.DisplayNames) : 464 langues sur 7 157
+  (nom anglais identique, ou suivi d'un dialecte « : … » / « , … »). Pas affiché s'il est déjà dans
+  le nom. 5fish ne donne pas ces noms ; globalrecordings.net est protégé contre les robots (bunny.net) :
+  ne pas contourner. Pour en avoir plus : demander à GRN un fichier (numéro de langue → nom natif).
   Tout nouveau texte doit être ajouté dans tous les fichiers de src/langues/. Phrase d'accueil de l'église : une case par
   langue, anglais par défaut si vide ; seule la case de la langue de la borne est visible, les autres
   sont repliées dans « Autres langues (facultatif) » (dépliées d'office si l'une est remplie).

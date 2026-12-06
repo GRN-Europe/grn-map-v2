@@ -428,6 +428,15 @@ button {
 
 .carte-langue:active { background: #fbe7d3; }
 
+/* Nom de la langue écrit dans cette langue, sous son nom (« العربية » sous « Arabe ») */
+.nom-natif {
+  display: block;
+  margin-top: 2px;
+  color: #5d6873;
+  font-size: 16px;
+  font-weight: 500;
+}
+
 .nom-langue small {
   display: block;
   margin-top: 2px;

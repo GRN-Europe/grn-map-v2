@@ -117,6 +117,17 @@ export function creerPanneauPays({ donnees, quandLangueChoisie, quandFerme }) {
     const nom = document.createElement('span');
     nom.className = 'nom-langue';
     nom.textContent = nomDeLangue(code);
+    // Dessous, le nom de la langue écrit dans cette langue (« العربية » sous « Arabe »),
+    // quand on le connaît et qu'il n'est pas déjà dans le nom affiché (« Français de l'Afrique
+    // du Nord » sur une borne en français : rien dessous) — scripts/noms-natifs.mjs
+    const natif = donnees.langues[code].natif;
+    if (natif && !nomDeLangue(code).toLocaleLowerCase().includes(natif.toLocaleLowerCase())) {
+      const ligneNatif = document.createElement('span');
+      ligneNatif.className = 'nom-natif';
+      ligneNatif.dir = 'auto'; // l'arabe, l'hébreu… s'écrivent de droite à gauche
+      ligneNatif.textContent = natif;
+      nom.appendChild(ligneNatif);
+    }
     if (diaspora) {
       const mention = document.createElement('small');
       mention.textContent = texte('diaspora');
