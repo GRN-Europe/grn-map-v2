@@ -134,3 +134,5 @@ console.log('Noms alternatifs des langues…');
 await import('./noms-alternatifs-5fish.mjs');
 // Puis les noms des langues dans les autres langues de la borne (environ 35 minutes)
 await import('./noms-traduits-5fish.mjs');
+// Et le nom de chaque langue dans sa propre langue (« العربية »), sans internet
+await import('./noms-natifs.mjs');
