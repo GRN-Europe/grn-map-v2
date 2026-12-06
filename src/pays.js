@@ -20,6 +20,18 @@ export function ajouterNomsDesPays(donneesLangue) {
   pays.registerLocale(donneesLangue);
 }
 
+// Noms des pays fournis par le navigateur (Intl.DisplayNames), pour une langue que la
+// bibliothèque ne connaît pas (chinois traditionnel) : même format que ses fichiers
+export function nomsDesPaysDuNavigateur(locale) {
+  const noms = new Intl.DisplayNames([locale], { type: 'region' });
+  const countries = {};
+  Object.keys(pays.getAlpha2Codes()).forEach((code) => {
+    const nom = noms.of(code);
+    if (nom && nom !== code) countries[code] = nom;
+  });
+  return { locale, countries };
+}
+
 // Renvoie le code à 2 lettres d'un pays de la carte, ou null s'il n'en a pas
 export function codeDuPays(entiteCarte) {
   if (entiteCarte.id) {

@@ -3,7 +3,7 @@
 //
 // Utilisation (dans le dossier du projet) :  node scripts/noms-traduits-5fish.mjs
 // (lancé aussi automatiquement à la fin de scripts/mettre-a-jour-5fish.mjs)
-// Durée : environ 40 minutes (7 langues × 228 pays, une pause d'une seconde entre chaque page,
+// Durée : environ 1 h 30 (17 langues × 228 pays, une pause d'une seconde entre chaque page,
 // pour ne pas surcharger le serveur de 5fish).
 //
 // D'où viennent les noms : la page publique de chaque pays sur 5fish, affichée dans une autre
@@ -21,7 +21,10 @@ const SITE = 'https://fivefish.org';
 const FICHIER = new URL('../src/donnees/5fish.json', import.meta.url);
 const PAUSE = 1000; // millisecondes entre deux pages
 // Langues de la borne (l'anglais est déjà là) : code de la carte → code de 5fish (?ui=)
-const LANGUES_BORNE = { fr: 'fr', de: 'de', es: 'es', it: 'it', pt: 'pt', nl: 'nl', zh: 'zh-Hans' };
+const LANGUES_BORNE = {
+  fr: 'fr', de: 'de', es: 'es', it: 'it', pt: 'pt', nl: 'nl', zh: 'zh-Hans', 'zh-Hant': 'zh-Hant',
+  ar: 'ar', fa: 'fa', ru: 'ru', hi: 'hi', id: 'id', ko: 'ko', ta: 'ta', th: 'th', vi: 'vi',
+};
 // node scripts/noms-traduits-5fish.mjs zh  → seulement le chinois
 const SEULEMENT = process.argv.slice(2);
 

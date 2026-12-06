@@ -61,6 +61,8 @@ export function changerLangue(nouvelle) {
   langueActuelle = nouvelle;
   // Attribut lang de la page : « zh-Hans » pour le chinois simplifié (forme des caractères)
   document.documentElement.lang = LANGUES[nouvelle].langueHtml ?? nouvelle;
+  // Arabe et persan s'écrivent de droite à gauche (styles.css, « Droite à gauche »)
+  document.documentElement.dir = LANGUES[nouvelle].droiteAGauche ? 'rtl' : 'ltr';
   traduireLaPage();
   abonnes.forEach((fonction) => fonction(nouvelle));
 }
