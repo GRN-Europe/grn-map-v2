@@ -5,7 +5,7 @@
 // Le compte à rebours et « Je suis toujours là » sont gérés par borne.js.
 
 import { qrCodeSvg } from './qr.js';
-import { langue } from './traductions.js';
+import { langueFivefish } from './traductions.js';
 
 export function creerEcoute({ quand5fishOuvert, quandRetourCarte }) {
   const fenetreQr = document.getElementById('fenetre-qr');
@@ -42,7 +42,7 @@ export function creerEcoute({ quand5fishOuvert, quandRetourCarte }) {
     // Sur la borne, 5fish s'affiche dans la langue choisie dans les réglages (paramètre « ui »).
     // (Le QR code, lui, n'impose pas de langue : 5fish suit la langue du téléphone du visiteur.)
     const adresse = new URL(langueChoisie.lien);
-    adresse.searchParams.set('ui', langue());
+    adresse.searchParams.set('ui', langueFivefish());
     cadre.src = adresse.toString();
     // Petit QR code « continuez sur votre téléphone » (sans langue imposée : 5fish suivra
     // la langue du téléphone), pour les vidéos qui ne s'ouvrent pas sur la borne

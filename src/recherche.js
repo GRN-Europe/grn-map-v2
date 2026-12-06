@@ -20,6 +20,11 @@ function simplifier(mot) {
   return mot.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
 }
 
+// Au moins 2 lettres pour chercher ; un seul caractère chinois suffit (中 → 中国, 中文…)
+function assezLong(cherche) {
+  return cherche.length >= 2 || /[\u3400-\u9fff]/.test(cherche);
+}
+
 export function creerRecherche({ donnees, quandPaysChoisi, quandLangueChoisie }) {
   const fenetre = document.getElementById('fenetre-recherche');
   const champ = document.getElementById('champ-recherche');
@@ -72,7 +77,7 @@ export function creerRecherche({ donnees, quandPaysChoisi, quandLangueChoisie })
   // Cherche les pays et les langues qui contiennent le texte tapé
   function chercher(recherche) {
     const cherche = simplifier(recherche);
-    if (cherche.length < 2) return [];
+    if (assezLong(cherche) === false) return [];
 
     // Score : 0 si le nom commence par le texte tapé (affiché en premier), 1 sinon
     const score = (nom) => (simplifier(nom).startsWith(cherche) ? 0 : 1);
@@ -123,7 +128,7 @@ export function creerRecherche({ donnees, quandPaysChoisi, quandLangueChoisie })
     const resultats = chercher(champ.value);
     liste.innerHTML = '';
 
-    if (champ.value.trim().length >= 2 && resultats.length === 0) {
+    if (assezLong(simplifier(champ.value)) && resultats.length === 0) {
       liste.innerHTML = `<li class="vide">${texte('aucunResultat')}</li>`;
       return;
     }
