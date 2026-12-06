@@ -83,7 +83,11 @@
 - La langue de la borne est choisie par l'église dans les réglages (liste déroulante, pas sur
   la carte). Langues : fr, en, de, es, it, pt (portugais d'Europe), nl. Les traductions de, es,
   it, pt, nl ont été préparées par Claude et doivent être relues par des locuteurs natifs.
-  Tout nouveau texte doit être ajouté dans les 7 fichiers de src/langues/. Phrase d'accueil de l'église : une case par
+  Chinois simplifié ajouté le 2026-12-06 (accord de Samuel, sur essais) : src/langues/zh.js,
+  code « zh » dans la map, « zh-Hans » pour 5fish (codeFivefish) et l'attribut lang (langueHtml) ;
+  polices chinoises du système (fin de styles.css) ; la loupe cherche dès un seul caractère chinois.
+  Textes préparés par Claude, à faire relire. 5fish propose plus de 70 langues d'affichage (?ui=).
+  Tout nouveau texte doit être ajouté dans tous les fichiers de src/langues/. Phrase d'accueil de l'église : une case par
   langue, anglais par défaut si vide ; seule la case de la langue de la borne est visible, les autres
   sont repliées dans « Autres langues (facultatif) » (dépliées d'office si l'une est remplie).
 - Réglages de la v1 (étape 5), fenêtre blanche « Réglages de la borne » / « Ces réglages sont

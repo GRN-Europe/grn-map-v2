@@ -1322,3 +1322,14 @@ body.ecran-vertical .diapo { object-fit: contain; }
 body.ecran-vertical .veille-logo .logo-blanc { width: 180px; }
 
 body.ecran-vertical .bulle-invitation { font-size: clamp(14px, 2.55vw, 34px); }
+
+/* --- Chinois simplifié ------------------------------------------------------
+   Polices chinoises déjà présentes sur les appareils (rien à télécharger) :
+   PingFang (Mac, iPad), Microsoft YaHei (Windows), Noto Sans CJK (Android). */
+html:lang(zh-Hans) body,
+html:lang(zh-Hans) button,
+html:lang(zh-Hans) input,
+html:lang(zh-Hans) select {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+    'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', sans-serif;
+}

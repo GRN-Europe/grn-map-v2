@@ -34,6 +34,11 @@ export function langue() {
   return langueActuelle;
 }
 
+// Code de la langue pour 5fish (paramètre ?ui=) : « zh-Hans » pour le chinois simplifié
+export function langueFivefish() {
+  return LANGUES[langueActuelle].codeFivefish ?? langueActuelle;
+}
+
 // Liste des langues pour le menu des réglages, triée par nom : [{ code, nom }, ...]
 export function languesDisponibles() {
   return Object.values(LANGUES)
@@ -54,7 +59,8 @@ export function texte(cle, valeurs = {}) {
 export function changerLangue(nouvelle) {
   if (!LANGUES[nouvelle]) return; // langue inconnue : on ne change rien
   langueActuelle = nouvelle;
-  document.documentElement.lang = nouvelle;
+  // Attribut lang de la page : « zh-Hans » pour le chinois simplifié (forme des caractères)
+  document.documentElement.lang = LANGUES[nouvelle].langueHtml ?? nouvelle;
   traduireLaPage();
   abonnes.forEach((fonction) => fonction(nouvelle));
 }

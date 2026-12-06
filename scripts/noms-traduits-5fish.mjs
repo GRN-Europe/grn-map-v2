@@ -3,7 +3,7 @@
 //
 // Utilisation (dans le dossier du projet) :  node scripts/noms-traduits-5fish.mjs
 // (lancé aussi automatiquement à la fin de scripts/mettre-a-jour-5fish.mjs)
-// Durée : environ 35 minutes (6 langues × 228 pays, une pause d'une seconde entre chaque page,
+// Durée : environ 40 minutes (7 langues × 228 pays, une pause d'une seconde entre chaque page,
 // pour ne pas surcharger le serveur de 5fish).
 //
 // D'où viennent les noms : la page publique de chaque pays sur 5fish, affichée dans une autre
@@ -20,7 +20,10 @@ import { readFileSync, writeFileSync } from 'node:fs';
 const SITE = 'https://fivefish.org';
 const FICHIER = new URL('../src/donnees/5fish.json', import.meta.url);
 const PAUSE = 1000; // millisecondes entre deux pages
-const LANGUES_BORNE = ['fr', 'de', 'es', 'it', 'pt', 'nl']; // l'anglais est déjà là
+// Langues de la borne (l'anglais est déjà là) : code de la carte → code de 5fish (?ui=)
+const LANGUES_BORNE = { fr: 'fr', de: 'de', es: 'es', it: 'it', pt: 'pt', nl: 'nl', zh: 'zh-Hans' };
+// node scripts/noms-traduits-5fish.mjs zh  → seulement le chinois
+const SEULEMENT = process.argv.slice(2);
 
 // Seuil de sécurité : si le site a changé et qu'une langue ne donne presque aucun nom
 // traduit, on garde les noms déjà enregistrés pour cette langue
@@ -58,10 +61,11 @@ function decoder(texte) {
 const donnees = JSON.parse(readFileSync(FICHIER, 'utf8'));
 const codesPays = Object.keys(donnees.pays);
 
-for (const ui of LANGUES_BORNE) {
+for (const [ui, codeFivefish] of Object.entries(LANGUES_BORNE)) {
+  if (SEULEMENT.length > 0 && !SEULEMENT.includes(ui)) continue;
   const noms = {}; // numéro de langue → nom dans cette langue
   for (const [numero, code] of codesPays.entries()) {
-    const html = await lirePage(`${SITE}/${code.toLowerCase()}?ui=${ui}`);
+    const html = await lirePage(`${SITE}/${code.toLowerCase()}?ui=${codeFivefish}`);
     // Lien d'une langue : <a class="middleLink" href="/fr/1046?language=Arabe%20Marocain">Arabe Marocain</a>
     for (const [, id, nom] of html.matchAll(/<a class="middleLink" href="\/[a-z]{2}\/(\d+)\?language=[^"]*">([^<]+)<\/a>/g)) {
       const langue = donnees.langues[id];
