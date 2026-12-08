@@ -93,6 +93,8 @@
   zh-Hant (noms des pays par Intl.DisplayNames, nomsDesPaysDuNavigateur dans pays.js).
   Népalais (ne) ajouté aussi le 2026-12-06 à la demande de Samuel : menus et pays en népalais
   (Intl.DisplayNames), noms des langues en anglais (5fish ne les traduit pas en népalais).
+  Tagalog (tl) ajouté le 2026-12-08 à la demande de Samuel, même principe que le népalais
+  (pays par Intl.DisplayNames « fil », beaucoup restent en anglais ; noms des langues en anglais).
   Les autres langues de 5fish (polonais, roumain…) : plus tard, à la demande d'une église.
 - Nom natif sous le nom d'une langue (2026-12-06, idée de Samuel) : « Arabe » puis « العربية » en
   petit dessous (panneau d'un pays, .nom-natif). Champ « natif » de 5fish.json, calculé sans internet
