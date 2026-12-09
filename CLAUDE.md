@@ -101,7 +101,9 @@
   par scripts/noms-natifs.mjs depuis la liste CLDR de Node (Intl.DisplayNames) : 464 langues sur 7 157
   (nom anglais identique, ou suivi d'un dialecte « : … » / « , … »). Pas affiché s'il est déjà dans
   le nom. 5fish ne donne pas ces noms ; globalrecordings.net est protégé contre les robots (bunny.net) :
-  ne pas contourner. Pour en avoir plus : demander à GRN un fichier (numéro de langue → nom natif).
+  ne pas contourner. 2026-12-09 : GRN a envoyé ses noms vernaculaires (2 485 langues,
+  scripts/noms-vernaculaires-grn.tsv) : utilisés quand CLDR n'a rien (853 de plus, 1 317 au total),
+  sauf noms faits des mêmes mots que le nom anglais et ECARTES (Cheyenne, Haisla).
   Tout nouveau texte doit être ajouté dans tous les fichiers de src/langues/. Phrase d'accueil de l'église : une case par
   langue, anglais par défaut si vide ; seule la case de la langue de la borne est visible, les autres
   sont repliées dans « Autres langues (facultatif) » (dépliées d'office si l'une est remplie).
