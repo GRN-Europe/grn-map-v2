@@ -39,7 +39,7 @@ export default {
     resultatPays: 'Bansa',
     resultatLangue: 'Wika',
     veilleDansSecondes: 'Babalik sa simula sa loob ng {n} segundo',
-    veilleBulle: 'Ang Mabuting Balita sa iyong wika, narito!',
+    veilleBulle: 'Ang Mabuting Balita, Ngayon ay Narito na sa Iyong Wika!',
     reglages: 'Mga setting',
     reglagesTitre: 'Mga setting ng kiosk',
     reglagesSousTitre: 'Naka-save ang mga setting na ito sa device na ito.',
