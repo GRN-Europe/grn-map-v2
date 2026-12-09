@@ -6,12 +6,15 @@
 // (lancé aussi automatiquement à la fin de scripts/mettre-a-jour-5fish.mjs)
 // Durée : quelques secondes. Rien n'est lu sur internet.
 //
-// D'où viennent les noms : ni 5fish ni le site de GRN ne les donnent. On utilise la liste
-// internationale CLDR fournie avec Node.js (Intl.DisplayNames) : environ 220 langues y ont
-// leur nom dans leur propre langue. Une langue de 5fish la reçoit quand son nom anglais est
-// celui de la liste (« Amharic »), ou commence par lui suivi d'un dialecte (« Nepali: Darjeeling »,
-// « Arabic, Algerian »).
-// Les autres langues (petits peuples) n'ont pas de nom natif : rien ne s'affiche dessous.
+// D'où viennent les noms (5fish ne les donne pas) :
+// 1. la liste internationale CLDR fournie avec Node.js (Intl.DisplayNames) : environ 220 langues
+//    y ont leur nom dans leur propre langue. Une langue de 5fish la reçoit quand son nom anglais
+//    est celui de la liste (« Amharic »), ou commence par lui suivi d'un dialecte
+//    (« Nepali: Darjeeling », « Arabic, Algerian »). Prioritaire : noms vérifiés.
+// 2. sinon, la liste envoyée par GRN le 2026-12-09 (scripts/noms-vernaculaires-grn.tsv,
+//    2 485 langues, numéro de langue GRN = numéro 5fish). Le fichier reçu (UTF-16, fins de ligne
+//    abîmées) a été converti en UTF-8. Noms manifestement faux écartés : voir ECARTES.
+// Les autres langues n'ont pas de nom natif : rien ne s'affiche dessous.
 //
 // Résultat : "3": { "nom": { "en": "Arabic", … }, "natif": "العربية", … }
 
@@ -37,19 +40,47 @@ for (const a of LETTRES) {
   }
 }
 
+// Liste de GRN : numéro de langue → nom vernaculaire (colonnes séparées par des tabulations)
+// Écartés : 387 Cheyenne (nom chinois « 夏延语 »), 2649 Haisla (caractères perdus « X?a"islak?ala »)
+const ECARTES = new Set(['387', '2649']);
+const grn = {};
+readFileSync(new URL('./noms-vernaculaires-grn.tsv', import.meta.url), 'utf8')
+  .split('\n')
+  .slice(1) // ligne des titres
+  .forEach((ligne) => {
+    const [numero, , , vernaculaire] = ligne.split('\t');
+    if (numero && vernaculaire?.trim() && !ECARTES.has(numero)) grn[numero] = vernaculaire.trim();
+  });
+
+// Vrai si tous les mots du nom de GRN sont déjà dans le nom anglais (sans accents ni ponctuation)
+function mots(texte) {
+  return texte.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+}
+function memesMots(nomGrn, nomAnglais) {
+  const anglais = new Set(mots(nomAnglais));
+  return mots(nomGrn).every((mot) => anglais.has(mot));
+}
+
 const donnees = JSON.parse(readFileSync(FICHIER, 'utf8'));
 let total = 0;
-Object.values(donnees.langues).forEach((langue) => {
+let depuisGrn = 0;
+Object.entries(donnees.langues).forEach(([numero, langue]) => {
   delete langue.natif;
   // « Nepali: Darjeeling » (dialecte) → nepali ; « Tamazight, Central Atlas » → central atlas
   // tamazight (nom inversé de la liste), sinon tamazight ; « Arabic, Algerian » → arabic
   const nom = langue.nom.en.toLowerCase().split(':')[0].trim();
   const [debut, fin] = nom.split(', ');
-  const natif = natifs[nom] ?? (fin && (natifs[`${fin} ${debut}`] ?? natifs[debut]));
+  let natif = natifs[nom] ?? (fin && (natifs[`${fin} ${debut}`] ?? natifs[debut]));
+  // Sinon le nom donné par GRN, s'il n'est pas fait des mêmes mots que le nom anglais
+  // (« Makerupu » pour « Keapara: Makerupu », « Casiguran Agta » pour « Agta, Casiguran »)
+  if (!natif && grn[numero] && !memesMots(grn[numero], langue.nom.en)) {
+    natif = grn[numero];
+    depuisGrn += 1;
+  }
   if (natif) {
     langue.natif = natif;
     total += 1;
   }
 });
 writeFileSync(FICHIER, JSON.stringify(donnees));
-console.log(`Terminé : ${total} langues avec leur nom natif (${Object.keys(natifs).length} noms dans la liste CLDR).`);
+console.log(`Terminé : ${total} langues avec leur nom natif, dont ${depuisGrn} venus de la liste de GRN.`);
