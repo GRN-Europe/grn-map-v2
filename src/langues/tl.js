@@ -20,7 +20,7 @@ export default {
     retourCarte: '↩ Bumalik sa mapa',
     aucuneLangue: 'Wala pang wikang naitala para sa bansang ito.',
     diaspora: 'diaspora',
-    choisissezLangue: 'Piliin ang wika ng iyong puso',
+    choisissezLangue: 'Piliin ang sariling wika',
     languesNatives: '{n} katutubong wika',
     uneLangueNative: '1 katutubong wika',
     afficherDiaspora: 'Ipakita rin ang mga wika ng diaspora',
