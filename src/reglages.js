@@ -43,21 +43,39 @@ export function creerEcranReglages({ donnees, quandEnregistre, quandDiaporamaCha
   // « Police de la phrase » : police habituelle + polices qui ont l'écriture de la phrase
   // (une police latine ne sait pas écrire l'arabe ou le chinois), mise à jour pendant la frappe.
   // Phrase vide : écriture de la langue de la borne. Aperçu dessous.
-  const listePolices = formulaire.elements.bandeauPolice;
+  // Chaque police est un grand bouton (bouton radio) écrit dans sa propre police, comme dans Word.
+  // Les polices ne sont chargées qu'à l'ouverture des réglages, et seulement celles de la liste.
+  const choixPolices = document.getElementById('choix-polices');
   const apercuPolice = document.getElementById('apercu-police');
+  let policesAffichees = '';
+  const policeChoisie = () => choixPolices.querySelector('input:checked')?.value ?? 'systeme';
   function remplirListePolices(codeLangue, choisie) {
-    listePolices.replaceChildren(new Option(texte('policeSysteme'), 'systeme'));
-    policesPourLaPhrase(champPhrase.value, codeLangue).forEach(({ id, nom }) => listePolices.add(new Option(nom, id)));
-    listePolices.value = choisie;
-    if (!listePolices.value) listePolices.value = 'systeme'; // police d'une autre écriture
+    const polices = [{ id: 'systeme', nom: texte('policeSysteme') },
+      ...policesPourLaPhrase(champPhrase.value, codeLangue)];
+    const cle = polices.map(({ id, nom }) => id + nom).join();
+    if (cle !== policesAffichees) { // pas de nouveaux boutons à chaque lettre tapée
+      policesAffichees = cle;
+      choixPolices.replaceChildren(...polices.map(({ id, nom }) => {
+        const bouton = document.createElement('label');
+        bouton.className = 'choix-police';
+        bouton.innerHTML = `<input type="radio" name="bandeauPolice" value="${id}"><span></span>`;
+        const nomEcrit = bouton.querySelector('span');
+        nomEcrit.textContent = nom;
+        appliquerPolice(nomEcrit, id);
+        return bouton;
+      }));
+    }
+    const bouton = choixPolices.querySelector(`input[value="${choisie}"]`)
+      ?? choixPolices.querySelector('input[value="systeme"]'); // police d'une autre écriture
+    bouton.checked = true;
     afficherApercuPolice();
   }
   function afficherApercuPolice() {
     apercuPolice.textContent = champPhrase.value.trim() || texte('veilleBulle');
-    appliquerPolice(apercuPolice, listePolices.value);
+    appliquerPolice(apercuPolice, policeChoisie());
   }
-  listePolices.addEventListener('change', afficherApercuPolice);
-  champPhrase.addEventListener('input', () => remplirListePolices(listeLangues.value, listePolices.value));
+  choixPolices.addEventListener('change', afficherApercuPolice);
+  champPhrase.addEventListener('input', () => remplirListePolices(listeLangues.value, policeChoisie()));
 
   // Section « Mise à jour » (date de la version installée, bouton « Mettre à jour »)
   const miseAJour = creerMiseAJour();
@@ -137,7 +155,7 @@ export function creerEcranReglages({ donnees, quandEnregistre, quandDiaporamaCha
     // Bandeau d'accueil
     reglages.bandeauActif = formulaire.elements.bandeauActif.checked;
     reglages.bandeauLogo = logoEnCours;
-    reglages.bandeauPolice = formulaire.elements.bandeauPolice.value;
+    reglages.bandeauPolice = policeChoisie();
     const phrase = champPhrase.value.trim();
     reglages.bandeauPhrases = phrase ? { [reglages.langue]: phrase } : {};
     return reglages;
@@ -271,7 +289,7 @@ export function creerEcranReglages({ donnees, quandEnregistre, quandDiaporamaCha
     afficherEtatDiaporama();
     afficherDateDonnees();
     afficherEtiquettePhrase();
-    remplirListePolices(listeLangues.value, listePolices.value);
+    remplirListePolices(listeLangues.value, policeChoisie());
     miseAJour.afficherVersion();
   });
 

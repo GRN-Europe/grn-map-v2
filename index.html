@@ -261,11 +261,11 @@
             <span id="etiquette-phrase"></span>
             <input name="bandeauPhrase" type="text" maxlength="160">
           </label>
-          <label class="champ">
+          <div class="champ">
             <span data-texte="bandeauPolice"></span>
-            <!-- Polices de l'écriture de la langue de la borne (remplies par reglages.js, voir polices.js) -->
-            <select name="bandeauPolice"></select>
-          </label>
+            <!-- Un bouton par police, écrit dans cette police, comme dans Word (reglages.js, polices.js) -->
+            <div class="choix-polices" id="choix-polices" role="radiogroup"></div>
+          </div>
           <!-- Aperçu : la phrase (ou un exemple) dans la police choisie -->
           <p class="apercu-police" id="apercu-police" aria-hidden="true"></p>
         </fieldset>
