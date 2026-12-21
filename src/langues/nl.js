@@ -1,5 +1,6 @@
 // Textes de l'interface en néerlandais.
-// Traduction préparée par Claude — À FAIRE RELIRE par une personne de langue maternelle néerlandaise.
+// Traduction préparée par Claude, relue le 2026-12-21 par une personne de langue maternelle néerlandaise
+// (12 corrections ; la clé « appareil » n'existe que sur la branche acer-16).
 
 import pays from 'i18n-iso-countries/langs/nl.json'; // noms des pays en néerlandais
 
@@ -16,13 +17,13 @@ export default {
     oceanie: 'Oceanië',
     titreCarteLangues: 'meer dan 6.700 talen',
     retourCarte: '↩ Terug naar de kaart',
-    aucuneLangue: 'Voor dit land is geen taal geregistreerd.',
-    diaspora: 'diaspora',
+    aucuneLangue: 'Voor dit land is er geen taal opgenomen.',
+    diaspora: 'anderstalig',
     // Panneau d'un pays ({n} est remplacé par le nombre)
-    choisissezLangue: 'Kies uw hartstaal',
-    languesNatives: '{n} inheemse talen',
-    uneLangueNative: '1 inheemse taal',
-    afficherDiaspora: 'Ook talen van de diaspora tonen',
+    choisissezLangue: 'Kies de taal van je hart',
+    languesNatives: '{n} stammentalen',
+    uneLangueNative: '1 nationale taal',
+    afficherDiaspora: 'Toont ook de talen van immigranten',
     fermerPanneau: 'Paneel sluiten',
     // Fenêtre du QR code
     scannez: 'Scan met uw telefoon om te luisteren',
@@ -33,7 +34,7 @@ export default {
     toujoursLaQuestion: 'Bent u er nog?',
     retourDansSecondes: 'Terug naar de kaart over {n} s',
     toujoursLa: 'Ik ben er nog',
-    suiteTelephone: '📱 Video’s: verder op uw telefoon', // barre de l’écran 5fish, à côté du petit QR code
+    suiteTelephone: '📱 Video’s: ga verder op je telefoon', // barre de l’écran 5fish, à côté du petit QR code
     recherche: 'Zoeken',
     rechercheIndication: 'Zoek een taal of een land…',
     aucunResultat: 'Geen resultaten.',
@@ -104,12 +105,12 @@ export default {
     fermer: 'Sluiten',
     // Écran « Code d’accès » (activation de l’appareil)
     activationTitre: 'Toegangscode',
-    activationTexte: 'Voer de toegangscode in die u van GRN Europe hebt gekregen.',
+    activationTexte: 'Voer de toegangscode in die u van GRN Europa hebt gekregen.',
     activer: 'Activeren',
     activationEnCours: 'Bezig met controleren…',
-    activationInconnu: 'Onbekende code. Controleer de code van GRN Europe.',
-    activationDejaUtilise: 'Deze code wordt al op een ander apparaat gebruikt. Neem contact op met GRN Europe.',
-    activationDesactive: 'Deze code is gedeactiveerd. Neem contact op met GRN Europe.',
+    activationInconnu: 'Onbekende code. Controleer de code van GRN Europa.',
+    activationDejaUtilise: 'Deze code wordt al op een ander apparaat gebruikt. Neem contact op met GRN Europa.',
+    activationDesactive: 'Deze code is gedeactiveerd. Neem contact op met GRN Europa.',
     activationHorsLigne: 'Geen internetverbinding. Voor de activering is maar één keer internet nodig.',
     logoAria: 'Global Recordings Network — grneu.org',
   },
