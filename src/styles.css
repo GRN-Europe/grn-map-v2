@@ -807,9 +807,7 @@ body.pays-ouvert .coin-bas-droite {
   overflow: hidden;
 }
 
-/* Police de la phrase choisie dans les réglages (par ex. celle des diapositives de l'église) */
-.bandeau-phrase[data-police="montserrat"] { font-family: 'Montserrat', sans-serif; font-weight: 800; }
-.bandeau-phrase[data-police="inter"] { font-family: 'Inter', sans-serif; font-weight: 600; }
+/* Police de la phrase choisie dans les réglages : appliquée par polices.js */
 
 /* Écrans étroits : phrase plus petite */
 @media (max-width: 900px) {
@@ -858,23 +856,54 @@ body.pays-ouvert .coin-bas-droite {
 #sans-logo[hidden],
 #bouton-retirer-logo[hidden] { display: none; }
 
-#bandeau-phrases { margin-top: 16px; }
-#bandeau-phrases .champ,
-#bandeau-phrases-autres .champ { margin-bottom: 12px; }
-
-/* « Autres langues (facultatif) » : se déplie au toucher, grande zone pour le doigt */
-.autres-langues { margin-top: 12px; }
-.autres-langues summary {
-  min-height: 52px;
+#champ-phrase-accueil { margin-top: 16px; }
+/* « Police de la phrase » : grands boutons, chacun écrit dans sa police (comme dans Word) */
+.choix-polices {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 10px;
+}
+.choix-police {
+  position: relative;
   display: flex;
   align-items: center;
-  font-weight: 600;
-  color: var(--texte);
+  min-height: 56px;
+  padding: 6px 16px;
+  border: 2px solid #c9d0d6;
+  border-radius: 12px;
+  background: white;
   cursor: pointer;
 }
-.autres-langues summary::before { content: '▸'; margin-right: 10px; }
-.autres-langues[open] summary::before { content: '▾'; }
-.autres-langues summary::-webkit-details-marker { display: none; }
+.choix-police:has(input:checked) {
+  border-color: var(--orange);
+  background: #fff4ec;
+}
+.choix-police input {
+  /* bouton radio caché : c'est tout le cadre qui se touche */
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  min-height: 0;
+  pointer-events: none;
+}
+.choix-police span {
+  font-size: 21px;
+  line-height: 1.3;
+  color: var(--texte);
+}
+.choix-police input:focus-visible + span { text-decoration: underline; }
+
+/* Aperçu de la police choisie (même taille que dans le bandeau sur un grand écran) */
+.apercu-police {
+  margin: 4px 0 8px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: #f3f4f6;
+  color: var(--texte);
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.35;
+}
 
 /* --- Recherche (loupe) ------------------------------------------------------------ */
 

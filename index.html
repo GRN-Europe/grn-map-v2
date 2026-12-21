@@ -264,22 +264,18 @@
             <button class="bouton-secondaire" id="bouton-retirer-logo" type="button" data-texte="retirerLogo"></button>
           </div>
           <input id="fichier-logo" type="file" accept="image/png,image/jpeg,image/svg+xml" hidden>
-          <!-- Une case « Phrase d'accueil » par langue (créées par reglages.js) : seule celle de la
-               langue de la borne est visible, les autres sont rangées dans « Autres langues » -->
-          <div id="bandeau-phrases"></div>
-          <small data-texte="bandeauPhraseAide"></small>
-          <details class="autres-langues" id="bandeau-autres-langues">
-            <summary data-texte="bandeauAutresLangues"></summary>
-            <div id="bandeau-phrases-autres"></div>
-          </details>
-          <label class="champ">
-            <span data-texte="bandeauPolice"></span>
-            <select name="bandeauPolice">
-              <option value="systeme" data-texte="policeSysteme"></option>
-              <option value="montserrat">Montserrat</option>
-              <option value="inter">Inter</option>
-            </select>
+          <!-- Une seule phrase d'accueil : la borne garde la langue choisie à l'installation -->
+          <label class="champ" id="champ-phrase-accueil">
+            <span id="etiquette-phrase"></span>
+            <input name="bandeauPhrase" type="text" maxlength="160">
           </label>
+          <div class="champ">
+            <span data-texte="bandeauPolice"></span>
+            <!-- Un bouton par police, écrit dans cette police, comme dans Word (reglages.js, polices.js) -->
+            <div class="choix-polices" id="choix-polices" role="radiogroup"></div>
+          </div>
+          <!-- Aperçu : la phrase (ou un exemple) dans la police choisie -->
+          <p class="apercu-police" id="apercu-police" aria-hidden="true"></p>
         </fieldset>
 
         <fieldset class="bloc-diaporama bloc-mise-a-jour">

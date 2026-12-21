@@ -75,8 +75,6 @@ export default {
     retirerLogo: 'Quitar el logotipo',
     logoErreur: 'No se pudo leer esta imagen.',
     bandeauPhrase: 'Mensaje de bienvenida ({langue})',
-    bandeauPhraseAide: 'Sin frase en los otros idiomas, esta también se muestra cuando el terminal cambia de idioma.',
-    bandeauAutresLangues: 'Otros idiomas (opcional)',
     bandeauPolice: 'Tipo de letra de la frase',
     policeSysteme: 'Tipo de letra habitual',
     nouveauCode: 'Nuevo código de acceso de la iglesia',

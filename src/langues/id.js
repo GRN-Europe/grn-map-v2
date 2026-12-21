@@ -71,8 +71,6 @@ export default {
     retirerLogo: 'Hapus logo',
     logoErreur: 'Gambar ini tidak dapat dibaca.',
     bandeauPhrase: 'Kalimat sambutan ({langue})',
-    bandeauPhraseAide: 'Jika tidak ada kalimat dalam bahasa lain, kalimat ini juga tampil saat bahasa kios diganti.',
-    bandeauAutresLangues: 'Bahasa lain (opsional)',
     bandeauPolice: 'Huruf kalimat',
     policeSysteme: 'Huruf biasa',
     nouveauCode: 'Kode akses baru gereja',

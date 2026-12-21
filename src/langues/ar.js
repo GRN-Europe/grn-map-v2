@@ -72,8 +72,6 @@ export default {
     retirerLogo: 'إزالة الشعار',
     logoErreur: 'تعذّرت قراءة هذه الصورة.',
     bandeauPhrase: 'عبارة الترحيب ({langue})',
-    bandeauPhraseAide: 'إن لم تكن هناك عبارة باللغات الأخرى، تظهر هذه العبارة أيضًا عند تغيير لغة الشاشة.',
-    bandeauAutresLangues: 'لغات أخرى (اختياري)',
     bandeauPolice: 'خط العبارة',
     policeSysteme: 'الخط المعتاد',
     nouveauCode: 'رمز دخول جديد للكنيسة',

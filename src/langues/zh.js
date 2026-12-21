@@ -77,8 +77,6 @@ export default {
     retirerLogo: '移除标志',
     logoErreur: '无法读取此图片。',
     bandeauPhrase: '欢迎语（{langue}）',
-    bandeauPhraseAide: '若其他语言没有欢迎语，展台切换语言时也会显示这一句。',
-    bandeauAutresLangues: '其他语言（可选）',
     bandeauPolice: '欢迎语字体',
     policeSysteme: '常用字体',
     nouveauCode: '教会的新访问码',

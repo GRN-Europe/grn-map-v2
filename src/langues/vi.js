@@ -71,8 +71,6 @@ export default {
     retirerLogo: 'Gỡ logo',
     logoErreur: 'Không đọc được hình này.',
     bandeauPhrase: 'Câu chào mừng ({langue})',
-    bandeauPhraseAide: 'Nếu không có câu bằng ngôn ngữ khác, câu này cũng hiện khi đổi ngôn ngữ màn hình.',
-    bandeauAutresLangues: 'Ngôn ngữ khác (không bắt buộc)',
     bandeauPolice: 'Phông chữ của câu',
     policeSysteme: 'Phông chữ thông thường',
     nouveauCode: 'Mã truy cập mới của Hội Thánh',

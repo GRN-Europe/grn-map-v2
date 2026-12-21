@@ -50,8 +50,15 @@
   la carte, le panneau d'un pays et l'écran de veille se placent dessous.
   Toucher le bandeau (logo ou phrase) ramène à l'écran d'accueil (passerEnVeille, main.js).
   Police de la phrase (2026-11-28, pour Nouvel Impact dont les diapositives sont en Montserrat/Inter) :
-  réglage « Police de la phrase » = habituelle (défaut) / Montserrat 800 / Inter 600 ; polices libres
-  @fontsource (latin seulement), enregistrées hors ligne (woff2 dans globPatterns de vite.config.js). « Valeurs par défaut »
+  réglage « Police de la phrase » = habituelle (défaut) / Montserrat 800 / Inter 600.
+  2026-12-21 (demande de Samuel, choix laissé à Claude) : 30 polices libres OFL (@fontsource), src/polices.js ;
+  la liste ne montre que celles de l'écriture de la phrase, reconnue pendant la frappe (phrase vide :
+  langue de la borne ; chinois simplifié/traditionnel selon la langue de la borne) ; un grand bouton par
+  police, son nom écrit dans la police (comme Word) (latin 10 dont Carlito ≈ Calibri,
+  Caladea ≈ Cambria, Arimo ≈ Arial, Tinos ≈ Times ; arabe/persan 4, thaï 3, devanagari 3, tamoul 3,
+  coréen 2, chinois 2 + 2) ; aperçu sous la liste. Rien n'est téléchargé d'avance : CSS chargé par import()
+  si la police est choisie, morceaux woff2 (unicode-range) gardés à la première utilisation
+  (runtimeCaching « polices », vite.config.js). Hors ligne total inchangé (~10,8 Mo), même chose sur l'Acer. « Valeurs par défaut »
   ne touche ni au code de l'église ni au bandeau.
 
 - Ordre d'empilement (fin de styles.css) : carte / panneau / veille < bandeau < écran 5fish < fenêtres
@@ -104,9 +111,10 @@
   ne pas contourner. 2026-12-09 : GRN a envoyé ses noms vernaculaires (2 485 langues,
   scripts/noms-vernaculaires-grn.tsv) : utilisés quand CLDR n'a rien (853 de plus, 1 317 au total),
   sauf noms faits des mêmes mots que le nom anglais et ECARTES (Cheyenne, Haisla).
-  Tout nouveau texte doit être ajouté dans tous les fichiers de src/langues/. Phrase d'accueil de l'église : une case par
-  langue, anglais par défaut si vide ; seule la case de la langue de la borne est visible, les autres
-  sont repliées dans « Autres langues (facultatif) » (dépliées d'office si l'une est remplie).
+  Tout nouveau texte doit être ajouté dans tous les fichiers de src/langues/. Phrase d'accueil de l'église :
+  une seule case (2026-12-21, demande de Samuel : la borne garde la langue choisie à l'installation),
+  enregistrée { langue: phrase } ; affichée quelle que soit la langue (phraseDansLaLangue, bandeau.js).
+  Plus de « Autres langues (facultatif) » ; un ancien réglage à plusieurs langues garde celle de la borne.
 - Réglages de la v1 (étape 5), fenêtre blanche « Réglages de la borne » / « Ces réglages sont
   enregistrés sur cet appareil. » (en v2, la liste déroulante des langues remplace FR | EN) :
   1. d'abord « Code d'accès » + boutons « Valider » (orange) et « Fermer » ;

@@ -75,8 +75,6 @@ export default {
     retirerLogo: 'Rimuovi il logo',
     logoErreur: 'Impossibile leggere questa immagine.',
     bandeauPhrase: 'Messaggio di benvenuto ({langue})',
-    bandeauPhraseAide: 'Senza frase nelle altre lingue, questa viene mostrata anche quando il chiosco cambia lingua.',
-    bandeauAutresLangues: 'Altre lingue (facoltativo)',
     bandeauPolice: 'Carattere della frase',
     policeSysteme: 'Carattere abituale',
     nouveauCode: 'Nuovo codice di accesso della chiesa',

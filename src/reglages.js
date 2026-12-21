@@ -12,7 +12,8 @@ import {
 import {
   imagesDuDiaporama, nombreImagesDOrigine, chargerPdf, revenirAuDiaporamaDOrigine,
 } from './diaporama.js';
-import { preparerLogo } from './bandeau.js';
+import { preparerLogo, phraseDansLaLangue } from './bandeau.js';
+import { policesPourLaPhrase, appliquerPolice } from './polices.js';
 import { creerMiseAJour } from './mise-a-jour.js';
 
 // Limites des champs (en secondes)
@@ -35,28 +36,46 @@ export function creerEcranReglages({ donnees, quandEnregistre, quandDiaporamaCha
   // Une ligne par fichier du dossier src/langues/
   languesDisponibles().forEach(({ code, nom }) => listeLangues.add(new Option(nom, code)));
 
-  // Bandeau : une case « Phrase d'accueil » par langue. Seule celle de la langue de la borne
-  // est visible ; les autres (facultatives) sont rangées dans « Autres langues ».
-  const zonePhrases = document.getElementById('bandeau-phrases');
-  const zoneAutresPhrases = document.getElementById('bandeau-phrases-autres');
-  const autresLangues = document.getElementById('bandeau-autres-langues');
-  const casesPhrases = {};
-  languesDisponibles().forEach(({ code, nom }) => {
-    const champ = document.createElement('label');
-    champ.className = 'champ';
-    champ.innerHTML = `<span data-texte-phrase="${code}"></span>
-      <input name="phrase-${code}" type="text" maxlength="160">`;
-    champ.querySelector('span').dataset.nomLangue = nom;
-    casesPhrases[code] = champ;
-    zoneAutresPhrases.appendChild(champ);
-  });
+  // Bandeau : une seule case « Phrase d'accueil » (la borne garde sa langue une fois installée).
+  // La phrase reste enregistrée sous la forme { langue: phrase } (anciens réglages et liens compatibles).
+  const champPhrase = formulaire.elements.bandeauPhrase;
 
-  // Met en avant la case de la langue choisie pour la borne, range les autres
-  function placerCasesPhrases(langueDeLaBorne) {
-    Object.entries(casesPhrases).forEach(([code, champ]) => {
-      (code === langueDeLaBorne ? zonePhrases : zoneAutresPhrases).appendChild(champ);
-    });
+  // « Police de la phrase » : police habituelle + polices qui ont l'écriture de la phrase
+  // (une police latine ne sait pas écrire l'arabe ou le chinois), mise à jour pendant la frappe.
+  // Phrase vide : écriture de la langue de la borne. Aperçu dessous.
+  // Chaque police est un grand bouton (bouton radio) écrit dans sa propre police, comme dans Word.
+  // Les polices ne sont chargées qu'à l'ouverture des réglages, et seulement celles de la liste.
+  const choixPolices = document.getElementById('choix-polices');
+  const apercuPolice = document.getElementById('apercu-police');
+  let policesAffichees = '';
+  const policeChoisie = () => choixPolices.querySelector('input:checked')?.value ?? 'systeme';
+  function remplirListePolices(codeLangue, choisie) {
+    const polices = [{ id: 'systeme', nom: texte('policeSysteme') },
+      ...policesPourLaPhrase(champPhrase.value, codeLangue)];
+    const cle = polices.map(({ id, nom }) => id + nom).join();
+    if (cle !== policesAffichees) { // pas de nouveaux boutons à chaque lettre tapée
+      policesAffichees = cle;
+      choixPolices.replaceChildren(...polices.map(({ id, nom }) => {
+        const bouton = document.createElement('label');
+        bouton.className = 'choix-police';
+        bouton.innerHTML = `<input type="radio" name="bandeauPolice" value="${id}"><span></span>`;
+        const nomEcrit = bouton.querySelector('span');
+        nomEcrit.textContent = nom;
+        appliquerPolice(nomEcrit, id);
+        return bouton;
+      }));
+    }
+    const bouton = choixPolices.querySelector(`input[value="${choisie}"]`)
+      ?? choixPolices.querySelector('input[value="systeme"]'); // police d'une autre écriture
+    bouton.checked = true;
+    afficherApercuPolice();
   }
+  function afficherApercuPolice() {
+    apercuPolice.textContent = champPhrase.value.trim() || texte('veilleBulle');
+    appliquerPolice(apercuPolice, policeChoisie());
+  }
+  choixPolices.addEventListener('change', afficherApercuPolice);
+  champPhrase.addEventListener('input', () => remplirListePolices(listeLangues.value, policeChoisie()));
 
   // Section « Mise à jour » (date de la version installée, bouton « Mettre à jour »)
   const miseAJour = creerMiseAJour();
@@ -111,16 +130,10 @@ export function creerEcranReglages({ donnees, quandEnregistre, quandDiaporamaCha
     formulaire.elements.bandeauActif.checked = reglages.bandeauActif;
     logoEnCours = reglages.bandeauLogo;
     afficherApercuLogo();
-    languesDisponibles().forEach(({ code }) => {
-      formulaire.elements[`phrase-${code}`].value = reglages.bandeauPhrases[code] ?? '';
-    });
-    afficherEtiquettesPhrases();
-    placerCasesPhrases(reglages.langue);
-    // Une phrase déjà écrite dans une autre langue ne doit pas rester cachée
-    autresLangues.open = languesDisponibles().some(({ code }) => (
-      code !== reglages.langue && reglages.bandeauPhrases[code]
-    ));
-    formulaire.elements.bandeauPolice.value = reglages.bandeauPolice;
+    // Ancien réglage avec plusieurs langues : on garde la phrase de la langue de la borne
+    champPhrase.value = phraseDansLaLangue(reglages.bandeauPhrases, reglages.langue);
+    afficherEtiquettePhrase();
+    remplirListePolices(reglages.langue, reglages.bandeauPolice);
     message.textContent = '';
     afficherEtatDiaporama();
     afficherDateDonnees();
@@ -144,19 +157,15 @@ export function creerEcranReglages({ donnees, quandEnregistre, quandDiaporamaCha
     // Bandeau d'accueil
     reglages.bandeauActif = formulaire.elements.bandeauActif.checked;
     reglages.bandeauLogo = logoEnCours;
-    reglages.bandeauPolice = formulaire.elements.bandeauPolice.value;
-    reglages.bandeauPhrases = {};
-    languesDisponibles().forEach(({ code }) => {
-      const phrase = formulaire.elements[`phrase-${code}`].value.trim();
-      if (phrase) reglages.bandeauPhrases[code] = phrase;
-    });
+    reglages.bandeauPolice = policeChoisie();
+    const phrase = champPhrase.value.trim();
+    reglages.bandeauPhrases = phrase ? { [reglages.langue]: phrase } : {};
     return reglages;
   }
 
   // Essayer une langue la montre tout de suite ; elle n'est gardée qu'avec « Enregistrer »
   listeLangues.addEventListener('change', () => {
-    changerLangue(listeLangues.value);
-    placerCasesPhrases(listeLangues.value);
+    changerLangue(listeLangues.value); // la liste des polices suit (quandLaLangueChange, en bas)
   });
 
   formulaire.addEventListener('submit', (evenement) => {
@@ -242,12 +251,10 @@ export function creerEcranReglages({ donnees, quandEnregistre, quandDiaporamaCha
     document.getElementById('bouton-retirer-logo').hidden = !logoEnCours;
   }
 
-  // « Phrase d'accueil (Français) », « Phrase d'accueil (English) »…
-  function afficherEtiquettesPhrases() {
-    Object.values(casesPhrases).forEach((champ) => {
-      const etiquette = champ.querySelector('[data-texte-phrase]');
-      etiquette.textContent = texte('bandeauPhrase', { langue: etiquette.dataset.nomLangue });
-    });
+  // « Phrase d'accueil (Français) » : nom de la langue choisie pour la borne
+  function afficherEtiquettePhrase() {
+    const { nom } = languesDisponibles().find(({ code }) => code === listeLangues.value) ?? {};
+    document.getElementById('etiquette-phrase').textContent = texte('bandeauPhrase', { langue: nom ?? '' });
   }
 
   const champFichierLogo = document.getElementById('fichier-logo');
@@ -284,7 +291,8 @@ export function creerEcranReglages({ donnees, quandEnregistre, quandDiaporamaCha
     if (formulaire.hidden) return;
     afficherEtatDiaporama();
     afficherDateDonnees();
-    afficherEtiquettesPhrases();
+    afficherEtiquettePhrase();
+    remplirListePolices(listeLangues.value, policeChoisie());
     miseAJour.afficherVersion();
   });
 

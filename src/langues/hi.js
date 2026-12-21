@@ -71,8 +71,6 @@ export default {
     retirerLogo: 'लोगो हटाएँ',
     logoErreur: 'यह तस्वीर पढ़ी नहीं जा सकी।',
     bandeauPhrase: 'स्वागत वाक्य ({langue})',
-    bandeauPhraseAide: 'अन्य भाषाओं में वाक्य न हो तो कियोस्क की भाषा बदलने पर भी यही वाक्य दिखता है।',
-    bandeauAutresLangues: 'अन्य भाषाएँ (वैकल्पिक)',
     bandeauPolice: 'वाक्य का फ़ॉन्ट',
     policeSysteme: 'सामान्य फ़ॉन्ट',
     nouveauCode: 'कलीसिया का नया एक्सेस कोड',

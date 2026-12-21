@@ -71,8 +71,6 @@ export default {
     retirerLogo: 'ลบโลโก้',
     logoErreur: 'ไม่สามารถอ่านภาพนี้ได้',
     bandeauPhrase: 'ข้อความต้อนรับ ({langue})',
-    bandeauPhraseAide: 'หากไม่มีข้อความในภาษาอื่น ข้อความนี้จะแสดงเมื่อเปลี่ยนภาษาของตู้แสดงผลด้วย',
-    bandeauAutresLangues: 'ภาษาอื่น (ไม่บังคับ)',
     bandeauPolice: 'แบบอักษรของข้อความ',
     policeSysteme: 'แบบอักษรปกติ',
     nouveauCode: 'รหัสเข้าใช้งานใหม่ของคริสตจักร',

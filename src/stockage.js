@@ -28,7 +28,7 @@ export const REGLAGES_PAR_DEFAUT = {
   bandeauActif: false,
   bandeauLogo: null,       // logo réduit en PNG (« data URL »), ou null
   bandeauPhrases: {},      // phrase d'accueil par langue : { fr: '…', en: '…' }
-  bandeauPolice: 'systeme', // police de la phrase : 'systeme', 'montserrat' ou 'inter' (voir polices.css)
+  bandeauPolice: 'systeme', // police de la phrase : 'systeme' ou un id de polices.js
 };
 
 // Lit les réglages enregistrés (ou les valeurs par défaut)

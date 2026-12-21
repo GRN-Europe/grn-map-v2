@@ -72,8 +72,6 @@ export default {
     retirerLogo: '移除標誌',
     logoErreur: '無法讀取這張圖片。',
     bandeauPhrase: '歡迎語（{langue}）',
-    bandeauPhraseAide: '若其他語言沒有歡迎語，展示機切換語言時也會顯示這一句。',
-    bandeauAutresLangues: '其他語言（選填）',
     bandeauPolice: '歡迎語字型',
     policeSysteme: '常用字型',
     nouveauCode: '教會的新存取碼',
