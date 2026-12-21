@@ -96,15 +96,27 @@ export default defineConfig({
       workbox: {
         // Fichiers gardés sur l'appareil pour fonctionner hors ligne :
         // code, styles, drapeaux (svg), images du diaporama (jpg), icônes (png)
-        globPatterns: ['**/*.{js,mjs,css,html,svg,jpg,png,json,woff2}'],
+        globPatterns: ['**/*.{js,mjs,css,html,svg,jpg,png,json}'],
         // … sauf version.json, qui doit toujours venir d'internet (bouton « Mettre à jour »)
-        globIgnores: ['version.json'],
+        globIgnores: ['version.json', 'assets/[0-9]00-*.css'], // + styles des polices (plus bas)
         // Certains fichiers dépassent la limite par défaut (2 Mo), comme le lecteur de PDF
         maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
         // Toute adresse de l'application (par ex. …/?config=…) s'ouvre aussi hors ligne
         navigateFallback: '/index.html',
         // … sauf l'administration et les adresses du serveur, qui ne sont pas la carte
         navigateFallbackDenylist: [/^\/admin/, /^\/api\//],
+        // Polices de la phrase du bandeau (polices.js) : pas téléchargées d'avance (le chinois
+        // pèse des Mo) ; seuls les morceaux utilisés par la phrase sont gardés, à la première
+        // utilisation, puis servis hors ligne.
+        runtimeCaching: [{
+          urlPattern: /(\.woff2?|\/assets\/\d00-[^/]+\.css)$/,
+          handler: 'CacheFirst',
+          options: {
+            cacheName: 'polices',
+            expiration: { maxEntries: 200 },
+            cacheableResponse: { statuses: [0, 200] },
+          },
+        }],
       },
     }),
   ],

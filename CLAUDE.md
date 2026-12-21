@@ -50,8 +50,13 @@
   la carte, le panneau d'un pays et l'écran de veille se placent dessous.
   Toucher le bandeau (logo ou phrase) ramène à l'écran d'accueil (passerEnVeille, main.js).
   Police de la phrase (2026-11-28, pour Nouvel Impact dont les diapositives sont en Montserrat/Inter) :
-  réglage « Police de la phrase » = habituelle (défaut) / Montserrat 800 / Inter 600 ; polices libres
-  @fontsource (latin seulement), enregistrées hors ligne (woff2 dans globPatterns de vite.config.js). « Valeurs par défaut »
+  réglage « Police de la phrase » = habituelle (défaut) / Montserrat 800 / Inter 600.
+  2026-12-21 (demande de Samuel, choix laissé à Claude) : 30 polices libres OFL (@fontsource), src/polices.js ;
+  la liste ne montre que celles de l'écriture de la langue de la borne (latin 10 dont Carlito ≈ Calibri,
+  Caladea ≈ Cambria, Arimo ≈ Arial, Tinos ≈ Times ; arabe/persan 4, thaï 3, devanagari 3, tamoul 3,
+  coréen 2, chinois 2 + 2) ; aperçu sous la liste. Rien n'est téléchargé d'avance : CSS chargé par import()
+  si la police est choisie, morceaux woff2 (unicode-range) gardés à la première utilisation
+  (runtimeCaching « polices », vite.config.js). Hors ligne total inchangé (~10,8 Mo), même chose sur l'Acer. « Valeurs par défaut »
   ne touche ni au code de l'église ni au bandeau.
 
 - Ordre d'empilement (fin de styles.css) : carte / panneau / veille < bandeau < écran 5fish < fenêtres

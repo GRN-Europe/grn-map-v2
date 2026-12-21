@@ -807,9 +807,7 @@ body.pays-ouvert .coin-bas-droite {
   overflow: hidden;
 }
 
-/* Police de la phrase choisie dans les réglages (par ex. celle des diapositives de l'église) */
-.bandeau-phrase[data-police="montserrat"] { font-family: 'Montserrat', sans-serif; font-weight: 800; }
-.bandeau-phrase[data-police="inter"] { font-family: 'Inter', sans-serif; font-weight: 600; }
+/* Police de la phrase choisie dans les réglages : appliquée par polices.js */
 
 /* Écrans étroits : phrase plus petite */
 @media (max-width: 900px) {
@@ -859,6 +857,17 @@ body.pays-ouvert .coin-bas-droite {
 #bouton-retirer-logo[hidden] { display: none; }
 
 #champ-phrase-accueil { margin-top: 16px; }
+/* Aperçu de la police choisie (même taille que dans le bandeau sur un grand écran) */
+.apercu-police {
+  margin: 4px 0 8px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: #f3f4f6;
+  color: var(--texte);
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.35;
+}
 
 /* --- Recherche (loupe) ------------------------------------------------------------ */
 

@@ -2,11 +2,12 @@
 //
 // Un bandeau en haut de l'écran affiche le logo de l'église hôte et une phrase d'accueil,
 // par exemple : « L'Église du Phare vous accueille avec l'Évangile dans votre langue de cœur ! »
-// - Il se règle dans les réglages ⚙ (afficher/masquer, logo, phrase dans chaque langue).
+// - Il se règle dans les réglages ⚙ (afficher/masquer, logo, phrase, police).
 // - Il reste visible sur la carte et pendant le diaporama de veille.
 // - Il est désactivé par défaut : sans lui, l'écran d'accueil est exactement celui de la v1.
 
 import { langue, quandLaLangueChange } from './traductions.js';
+import { appliquerPolice } from './polices.js';
 
 // Taille maximale du logo une fois préparé (en pixels) : assez pour un écran de borne,
 // assez petit pour tenir dans le lien de configuration
@@ -31,8 +32,8 @@ export function creerBandeau({ quandHauteurChange }) {
     logo.hidden = !reglages.bandeauLogo;
     if (reglages.bandeauLogo) logo.src = reglages.bandeauLogo;
     phrase.textContent = texte;
-    // Police choisie par l'église (classes « police-… » dans styles.css)
-    phrase.dataset.police = reglages.bandeauPolice || 'systeme';
+    // Police choisie par l'église (liste dans polices.js, chargée seulement si choisie)
+    appliquerPolice(phrase, reglages.bandeauPolice);
 
     // La classe "avec-bandeau" descend la carte et le diaporama sous le bandeau (voir styles.css)
     document.body.classList.toggle('avec-bandeau', visible);

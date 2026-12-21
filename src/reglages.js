@@ -13,6 +13,7 @@ import {
   imagesDuDiaporama, nombreImagesDOrigine, chargerPdf, revenirAuDiaporamaDOrigine,
 } from './diaporama.js';
 import { preparerLogo, phraseDansLaLangue } from './bandeau.js';
+import { policesDeLaLangue, appliquerPolice } from './polices.js';
 import { creerMiseAJour } from './mise-a-jour.js';
 
 // Limites des champs (en secondes)
@@ -38,6 +39,24 @@ export function creerEcranReglages({ donnees, quandEnregistre, quandDiaporamaCha
   // Bandeau : une seule case « Phrase d'accueil » (la borne garde sa langue une fois installée).
   // La phrase reste enregistrée sous la forme { langue: phrase } (anciens réglages et liens compatibles).
   const champPhrase = formulaire.elements.bandeauPhrase;
+
+  // « Police de la phrase » : police habituelle + polices qui ont l'écriture de la langue choisie
+  // (une police latine ne sait pas écrire l'arabe ou le chinois). Aperçu dessous.
+  const listePolices = formulaire.elements.bandeauPolice;
+  const apercuPolice = document.getElementById('apercu-police');
+  function remplirListePolices(codeLangue, choisie) {
+    listePolices.replaceChildren(new Option(texte('policeSysteme'), 'systeme'));
+    policesDeLaLangue(codeLangue).forEach(({ id, nom }) => listePolices.add(new Option(nom, id)));
+    listePolices.value = choisie;
+    if (!listePolices.value) listePolices.value = 'systeme'; // police d'une autre écriture
+    afficherApercuPolice();
+  }
+  function afficherApercuPolice() {
+    apercuPolice.textContent = champPhrase.value.trim() || texte('veilleBulle');
+    appliquerPolice(apercuPolice, listePolices.value);
+  }
+  listePolices.addEventListener('change', afficherApercuPolice);
+  champPhrase.addEventListener('input', afficherApercuPolice);
 
   // Section « Mise à jour » (date de la version installée, bouton « Mettre à jour »)
   const miseAJour = creerMiseAJour();
@@ -94,7 +113,7 @@ export function creerEcranReglages({ donnees, quandEnregistre, quandDiaporamaCha
     // Ancien réglage avec plusieurs langues : on garde la phrase de la langue de la borne
     champPhrase.value = phraseDansLaLangue(reglages.bandeauPhrases, reglages.langue);
     afficherEtiquettePhrase();
-    formulaire.elements.bandeauPolice.value = reglages.bandeauPolice;
+    remplirListePolices(reglages.langue, reglages.bandeauPolice);
     message.textContent = '';
     afficherEtatDiaporama();
     afficherDateDonnees();
@@ -125,7 +144,7 @@ export function creerEcranReglages({ donnees, quandEnregistre, quandDiaporamaCha
 
   // Essayer une langue la montre tout de suite ; elle n'est gardée qu'avec « Enregistrer »
   listeLangues.addEventListener('change', () => {
-    changerLangue(listeLangues.value);
+    changerLangue(listeLangues.value); // la liste des polices suit (quandLaLangueChange, en bas)
   });
 
   formulaire.addEventListener('submit', (evenement) => {
@@ -251,6 +270,7 @@ export function creerEcranReglages({ donnees, quandEnregistre, quandDiaporamaCha
     afficherEtatDiaporama();
     afficherDateDonnees();
     afficherEtiquettePhrase();
+    remplirListePolices(listeLangues.value, listePolices.value);
     miseAJour.afficherVersion();
   });
 

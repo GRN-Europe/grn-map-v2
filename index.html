@@ -263,12 +263,11 @@
           </label>
           <label class="champ">
             <span data-texte="bandeauPolice"></span>
-            <select name="bandeauPolice">
-              <option value="systeme" data-texte="policeSysteme"></option>
-              <option value="montserrat">Montserrat</option>
-              <option value="inter">Inter</option>
-            </select>
+            <!-- Polices de l'écriture de la langue de la borne (remplies par reglages.js, voir polices.js) -->
+            <select name="bandeauPolice"></select>
           </label>
+          <!-- Aperçu : la phrase (ou un exemple) dans la police choisie -->
+          <p class="apercu-police" id="apercu-police" aria-hidden="true"></p>
         </fieldset>
 
         <fieldset class="bloc-diaporama bloc-mise-a-jour">
