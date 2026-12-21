@@ -52,7 +52,8 @@
   Police de la phrase (2026-11-28, pour Nouvel Impact dont les diapositives sont en Montserrat/Inter) :
   réglage « Police de la phrase » = habituelle (défaut) / Montserrat 800 / Inter 600.
   2026-12-21 (demande de Samuel, choix laissé à Claude) : 30 polices libres OFL (@fontsource), src/polices.js ;
-  la liste ne montre que celles de l'écriture de la langue de la borne (latin 10 dont Carlito ≈ Calibri,
+  la liste ne montre que celles de l'écriture de la phrase, reconnue pendant la frappe (phrase vide :
+  langue de la borne ; chinois simplifié/traditionnel selon la langue de la borne) (latin 10 dont Carlito ≈ Calibri,
   Caladea ≈ Cambria, Arimo ≈ Arial, Tinos ≈ Times ; arabe/persan 4, thaï 3, devanagari 3, tamoul 3,
   coréen 2, chinois 2 + 2) ; aperçu sous la liste. Rien n'est téléchargé d'avance : CSS chargé par import()
   si la police est choisie, morceaux woff2 (unicode-range) gardés à la première utilisation

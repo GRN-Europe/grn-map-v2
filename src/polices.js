@@ -6,7 +6,8 @@
 //   de la phrase (unicode-range) : quelques dizaines de Ko, même pour le chinois ;
 // - ces morceaux sont gardés sur l'appareil à la première utilisation (cache « polices » du
 //   service worker, vite.config.js) : ensuite tout marche hors ligne.
-// La liste des réglages ne montre que les polices qui ont l'écriture de la langue de la borne.
+// La liste des réglages ne montre que les polices qui ont l'écriture de la phrase
+// (ou, phrase vide, celle de la langue de la borne).
 
 export const POLICES = [
   // Alphabet latin (et souvent vietnamien, cyrillique). Les quatre premières ont les mêmes
@@ -55,9 +56,39 @@ const ECRITURE_DE_LA_LANGUE = {
   ta: 'tamoul', ko: 'coreen', zh: 'chinois-simplifie', 'zh-Hant': 'chinois-traditionnel',
 };
 
-// Polices qui conviennent à une langue de la borne
-export function policesDeLaLangue(code) {
-  const ecriture = ECRITURE_DE_LA_LANGUE[code] ?? 'latin';
+// Caractères propres à chaque écriture (pour reconnaître celle de la phrase de l'église)
+const CARACTERES = {
+  'chinois': /\p{Script=Han}/gu,
+  coreen: /\p{Script=Hangul}/gu,
+  arabe: /\p{Script=Arabic}/gu,
+  thai: /\p{Script=Thai}/gu,
+  devanagari: /\p{Script=Devanagari}/gu,
+  tamoul: /\p{Script=Tamil}/gu,
+  cyrillique: /\p{Script=Cyrillic}/gu,
+  latin: /\p{Script=Latin}/gu,
+};
+// Lettres que seul le vietnamien utilise (ơ, ư, đ, ạ, ả, ấ, ầ…)
+const VIETNAMIEN = /[ơưđƠƯĐ\u1EA0-\u1EF9]/u;
+
+// Écriture de la phrase : celle qui a le plus de caractères ; phrase vide : langue de la borne.
+// Les caractères chinois sont les mêmes en simplifié et traditionnel : la langue de la borne décide.
+function ecritureDeLaPhrase(phrase, codeLangue) {
+  const ecritureLangue = ECRITURE_DE_LA_LANGUE[codeLangue] ?? 'latin';
+  let meilleure = null;
+  let plus = 0;
+  Object.entries(CARACTERES).forEach(([ecriture, motif]) => {
+    const nombre = (phrase.match(motif) ?? []).length;
+    if (nombre > plus) { meilleure = ecriture; plus = nombre; }
+  });
+  if (!meilleure) return ecritureLangue;
+  if (meilleure === 'chinois') return codeLangue === 'zh-Hant' ? 'chinois-traditionnel' : 'chinois-simplifie';
+  if (meilleure === 'latin' && VIETNAMIEN.test(phrase)) return 'vi';
+  return meilleure;
+}
+
+// Polices qui conviennent à la phrase (ou, phrase vide, à la langue de la borne)
+export function policesPourLaPhrase(phrase, codeLangue) {
+  const ecriture = ecritureDeLaPhrase(phrase, codeLangue);
   return POLICES.filter((police) => police.ecritures.includes(ecriture));
 }
 
