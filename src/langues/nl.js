@@ -53,7 +53,7 @@ export default {
     orientationEcran: 'Schermoriëntatie',
     orientationHorizontal: 'Horizontaal (liggend)',
     orientationVertical: 'Verticaal (staand)',
-    appareil: 'Type apparaat',
+    appareil: 'Type apparaat/device',
     appareilNormal: 'Computer of groot scherm (volledige kaart)',
     appareilLeger: 'Eenvoudige tablet (lichte modus, vloeiender)',
     dureeImage: 'Duur van elke afbeelding van de diavoorstelling (seconden)',
