@@ -104,9 +104,10 @@
   ne pas contourner. 2026-12-09 : GRN a envoyé ses noms vernaculaires (2 485 langues,
   scripts/noms-vernaculaires-grn.tsv) : utilisés quand CLDR n'a rien (853 de plus, 1 317 au total),
   sauf noms faits des mêmes mots que le nom anglais et ECARTES (Cheyenne, Haisla).
-  Tout nouveau texte doit être ajouté dans tous les fichiers de src/langues/. Phrase d'accueil de l'église : une case par
-  langue, anglais par défaut si vide ; seule la case de la langue de la borne est visible, les autres
-  sont repliées dans « Autres langues (facultatif) » (dépliées d'office si l'une est remplie).
+  Tout nouveau texte doit être ajouté dans tous les fichiers de src/langues/. Phrase d'accueil de l'église :
+  une seule case (2026-12-21, demande de Samuel : la borne garde la langue choisie à l'installation),
+  enregistrée { langue: phrase } ; affichée quelle que soit la langue (phraseDansLaLangue, bandeau.js).
+  Plus de « Autres langues (facultatif) » ; un ancien réglage à plusieurs langues garde celle de la borne.
 - Réglages de la v1 (étape 5), fenêtre blanche « Réglages de la borne » / « Ces réglages sont
   enregistrés sur cet appareil. » (en v2, la liste déroulante des langues remplace FR | EN) :
   1. d'abord « Code d'accès » + boutons « Valider » (orange) et « Fermer » ;

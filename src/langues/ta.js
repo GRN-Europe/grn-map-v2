@@ -68,8 +68,6 @@ export default {
     retirerLogo: 'சின்னத்தை நீக்கு',
     logoErreur: 'இந்தப் படத்தைப் படிக்க முடியவில்லை.',
     bandeauPhrase: 'வரவேற்பு வாக்கியம் ({langue})',
-    bandeauPhraseAide: 'மற்ற மொழிகளில் வாக்கியம் இல்லையெனில், திரையின் மொழி மாறும்போதும் இந்த வாக்கியமே காட்டப்படும்.',
-    bandeauAutresLangues: 'பிற மொழிகள் (விருப்பத்தேர்வு)',
     bandeauPolice: 'வாக்கியத்தின் எழுத்துரு',
     policeSysteme: 'வழக்கமான எழுத்துரு',
     nouveauCode: 'சபையின் புதிய அணுகல் குறியீடு',

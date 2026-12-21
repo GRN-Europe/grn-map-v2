@@ -70,8 +70,6 @@ export default {
     retirerLogo: 'लोगो हटाउनुहोस्',
     logoErreur: 'यो तस्बिर पढ्न सकिएन।',
     bandeauPhrase: 'स्वागत वाक्य ({langue})',
-    bandeauPhraseAide: 'अन्य भाषामा वाक्य नभए, किओस्कको भाषा बदल्दा पनि यही वाक्य देखिन्छ।',
-    bandeauAutresLangues: 'अन्य भाषाहरू (ऐच्छिक)',
     bandeauPolice: 'वाक्यको फन्ट',
     policeSysteme: 'सामान्य फन्ट',
     nouveauCode: 'मण्डलीको नयाँ पहुँच कोड',

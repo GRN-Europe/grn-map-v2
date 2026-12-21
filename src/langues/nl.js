@@ -73,8 +73,6 @@ export default {
     retirerLogo: 'Logo verwijderen',
     logoErreur: 'Deze afbeelding kon niet worden gelezen.',
     bandeauPhrase: 'Welkomstbericht ({langue})',
-    bandeauPhraseAide: 'Zonder zin in de andere talen wordt deze ook getoond wanneer de zuil van taal wisselt.',
-    bandeauAutresLangues: 'Andere talen (optioneel)',
     bandeauPolice: 'Lettertype van de zin',
     policeSysteme: 'Standaardlettertype',
     nouveauCode: 'Nieuwe toegangscode van de kerk',

@@ -70,8 +70,6 @@ export default {
     retirerLogo: 'Alisin ang logo',
     logoErreur: 'Hindi mabasa ang larawang ito.',
     bandeauPhrase: 'Pangungusap ng pagbati ({langue})',
-    bandeauPhraseAide: 'Kung walang pangungusap sa ibang wika, ito rin ang lalabas kapag pinalitan ang wika ng kiosk.',
-    bandeauAutresLangues: 'Ibang wika (hindi sapilitan)',
     bandeauPolice: 'Font ng pangungusap',
     policeSysteme: 'Karaniwang font',
     nouveauCode: 'Bagong access code ng iglesya',

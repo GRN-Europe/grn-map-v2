@@ -72,8 +72,6 @@ export default {
     retirerLogo: 'Remover o logótipo',
     logoErreur: 'Não foi possível ler esta imagem.',
     bandeauPhrase: 'Mensagem de boas-vindas ({langue})',
-    bandeauPhraseAide: 'Sem frase nas outras línguas, esta também é mostrada quando o quiosque muda de língua.',
-    bandeauAutresLangues: 'Outras línguas (opcional)',
     bandeauPolice: 'Tipo de letra da frase',
     policeSysteme: 'Tipo de letra habitual',
     nouveauCode: 'Novo código de acesso da igreja',

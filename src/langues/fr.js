@@ -72,8 +72,6 @@ export default {
     retirerLogo: 'Retirer le logo',
     logoErreur: 'Cette image n’a pas pu être lue.',
     bandeauPhrase: 'Phrase d’accueil ({langue})',
-    bandeauPhraseAide: 'Sans phrase dans les autres langues, celle-ci s’affiche aussi quand la borne change de langue.',
-    bandeauAutresLangues: 'Autres langues (facultatif)',
     bandeauPolice: 'Police de la phrase',
     policeSysteme: 'Police habituelle',
     nouveauCode: 'Nouveau code d’accès de l’église',

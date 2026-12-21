@@ -69,8 +69,6 @@ export default {
     retirerLogo: 'حذف لوگو',
     logoErreur: 'این تصویر خوانده نشد.',
     bandeauPhrase: 'جمله خوشامدگویی ({langue})',
-    bandeauPhraseAide: 'اگر جمله‌ای به زبان‌های دیگر نباشد، این جمله هنگام تغییر زبان نمایشگر نیز نشان داده می‌شود.',
-    bandeauAutresLangues: 'زبان‌های دیگر (اختیاری)',
     bandeauPolice: 'قلم جمله',
     policeSysteme: 'قلم معمول',
     nouveauCode: 'کد دسترسی جدید کلیسا',

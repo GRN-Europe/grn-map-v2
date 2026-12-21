@@ -68,8 +68,6 @@ export default {
     retirerLogo: '로고 삭제',
     logoErreur: '이 이미지를 읽을 수 없습니다.',
     bandeauPhrase: '환영 문구({langue})',
-    bandeauPhraseAide: '다른 언어 문구가 없으면 키오스크 언어를 바꿀 때에도 이 문구가 표시됩니다.',
-    bandeauAutresLangues: '다른 언어(선택)',
     bandeauPolice: '문구 글꼴',
     policeSysteme: '기본 글꼴',
     nouveauCode: '교회의 새 접속 코드',

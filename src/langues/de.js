@@ -72,8 +72,6 @@ export default {
     retirerLogo: 'Logo entfernen',
     logoErreur: 'Dieses Bild konnte nicht gelesen werden.',
     bandeauPhrase: 'Begrüßungstext ({langue})',
-    bandeauPhraseAide: 'Ohne Satz in den anderen Sprachen wird dieser auch angezeigt, wenn das Terminal die Sprache wechselt.',
-    bandeauAutresLangues: 'Weitere Sprachen (freiwillig)',
     bandeauPolice: 'Schriftart des Satzes',
     policeSysteme: 'Standardschrift',
     nouveauCode: 'Neuer Zugangscode der Gemeinde',

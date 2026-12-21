@@ -68,8 +68,6 @@ export default {
     retirerLogo: 'Удалить логотип',
     logoErreur: 'Не удалось прочитать это изображение.',
     bandeauPhrase: 'Приветственная фраза ({langue})',
-    bandeauPhraseAide: 'Если фразы на других языках нет, эта фраза показывается и при смене языка стенда.',
-    bandeauAutresLangues: 'Другие языки (необязательно)',
     bandeauPolice: 'Шрифт фразы',
     policeSysteme: 'Обычный шрифт',
     nouveauCode: 'Новый код доступа церкви',

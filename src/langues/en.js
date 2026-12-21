@@ -72,8 +72,6 @@ export default {
     retirerLogo: 'Remove the logo',
     logoErreur: 'This image could not be read.',
     bandeauPhrase: 'Welcome message ({langue})',
-    bandeauPhraseAide: 'Without a sentence in the other languages, this one is also shown when the kiosk changes language.',
-    bandeauAutresLangues: 'Other languages (optional)',
     bandeauPolice: 'Font of the sentence',
     policeSysteme: 'Standard font',
     nouveauCode: 'New church access code',
