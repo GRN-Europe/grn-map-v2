@@ -195,3 +195,5 @@
   le pays touché se place au milieu de la partie visible. « Valeurs par défaut » garde l'orientation.
   2026-12-22 (55" de Neuchâtel) : rangée du haut sur une ligne (+ / − côte à côte, onglets sans barre de
   défilement) ; carte.js (hautCommandes) place la carte et le pays touché sous cette rangée.
+  Panneau fermé : la carte redescend (panneauFerme). Drapeaux réduits selon largeur / hauteur de l'écran
+  (facteurDrapeaux, ≈ 0,6), sinon beaucoup trop grands et serrés.

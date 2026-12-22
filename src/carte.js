@@ -49,10 +49,14 @@ const LARGEUR_DRAPEAU_MIN = 8;
 const LARGEUR_DRAPEAU_PETIT_PAYS = 12; // minimum quand le zoom est fort, pour les tout petits pays
 const LARGEUR_DRAPEAU_MAX = 64;
 
-function largeurDuDrapeau(zoomActuel, tailleDuPays) {
-  const selonLeZoom = LARGEUR_DRAPEAU_PAR_ZOOM * zoomActuel;
+// « facteur » : 1 sur un écran horizontal. Sur un écran vertical, l'écran est étroit : pour voir
+// un continent on zoome davantage, et les drapeaux (proportionnels au zoom) devenaient beaucoup
+// trop grands et se chevauchaient (55" vertical de Neuchâtel, 2026-12-22). Ils sont réduits
+// selon le rapport largeur / hauteur de l'écran.
+function largeurDuDrapeau(zoomActuel, tailleDuPays, facteur = 1) {
+  const selonLeZoom = LARGEUR_DRAPEAU_PAR_ZOOM * zoomActuel * facteur;
   const selonLePays = Math.max(LARGEUR_DRAPEAU_PETIT_PAYS, tailleDuPays * zoomActuel);
-  const largeur = Math.min(selonLeZoom, selonLePays, LARGEUR_DRAPEAU_MAX);
+  const largeur = Math.min(selonLeZoom, selonLePays, LARGEUR_DRAPEAU_MAX * facteur);
   return Math.round(Math.max(LARGEUR_DRAPEAU_MIN, largeur));
 }
 
@@ -310,6 +314,7 @@ export function creerCarte({ svgElement, coucheDrapeaux, donnees, quandPaysTouch
 
   let largeur = 0;
   let hauteur = 0;
+  let facteurDrapeaux = 1; // voir largeurDuDrapeau
 
   // Limites du glissement : sans limite à gauche ni à droite (la carte fait le tour du monde) ;
   // en haut et en bas, la carte entière, et au minimum l'écran. Écran vertical : le haut de la
@@ -370,6 +375,9 @@ export function creerCarte({ svgElement, coucheDrapeaux, donnees, quandPaysTouch
 
     // Largeur d'un tour du monde (projection de Mercator : 2π × l'échelle)
     largeurMonde = 2 * Math.PI * projection.scale();
+    // Écran vertical : drapeaux à la mesure de la largeur de l'écran (environ 0,6 ; voir largeurDuDrapeau)
+    facteurDrapeaux = hauteurPanneauMesuree > 0
+      ? Math.max(0.5, Math.min(1, largeur / Math.max(largeur, hauteur))) : 1;
     groupePays.attr('transform', null); // l'original et les copies seront replacés par placerOriginal
 
     const [[, y0], [, y1]] = chemin.bounds(toutLeMonde);
@@ -395,7 +403,7 @@ export function creerCarte({ svgElement, coucheDrapeaux, donnees, quandPaysTouch
       d.bouton.hidden = !aLEcran;
       if (!aLEcran) return;
       // Taille selon le zoom et la taille du pays (changée seulement à la fin d'un geste, comme la place)
-      const largeurDrapeau = largeurDuDrapeau(transformation.k, d.taille);
+      const largeurDrapeau = largeurDuDrapeau(transformation.k, d.taille, facteurDrapeaux);
       if (largeurDrapeau !== d.largeur) {
         d.largeur = largeurDrapeau;
         d.bouton.style.setProperty('--largeur-drapeau', `${largeurDrapeau}px`);
