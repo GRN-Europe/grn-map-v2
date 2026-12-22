@@ -114,6 +114,8 @@
   Tout nouveau texte doit être ajouté dans tous les fichiers de src/langues/. Phrase d'accueil de l'église :
   une seule case (2026-12-21, demande de Samuel : la borne garde la langue choisie à l'installation),
   enregistrée { langue: phrase } ; affichée quelle que soit la langue (phraseDansLaLangue, bandeau.js).
+  Logo de l'église : PNG, JPG, SVG ou PDF (2026-12-22 : première page dessinée par pdf.js, marges rognées) ;
+  gardé jusqu'à 276 × 1020 px (3 × la taille affichée, net sur un 4K), découpé dans l'original, en WebP.
   Plus de « Autres langues (facultatif) » ; un ancien réglage à plusieurs langues garde celle de la borne.
 - Réglages de la v1 (étape 5), fenêtre blanche « Réglages de la borne » / « Ces réglages sont
   enregistrés sur cet appareil. » (en v2, la liste déroulante des langues remplace FR | EN) :
@@ -193,6 +195,10 @@
   à la fin de styles.css : panneau des langues en bas (--hauteur-panneau-pays, 2 colonnes), grande
   fenêtre QR, veille : diaporama 2/3 en haut sous le bandeau (images en entier, object-fit: contain), mini-carte 1/3 dessous. carte.js : fitHeight au-dessus du panneau,
   le pays touché se place au milieu de la partie visible. « Valeurs par défaut » garde l'orientation.
+  2026-12-22 (55" de Neuchâtel) : rangée du haut sur une ligne (+ / − côte à côte, onglets sans barre de
+  défilement) ; carte.js (hautCommandes) place la carte et le pays touché sous cette rangée.
+  Panneau fermé : la carte redescend (panneauFerme). Drapeaux réduits selon largeur / hauteur de l'écran
+  (facteurDrapeaux, ≈ 0,6), sinon beaucoup trop grands et serrés.
 - Mode léger (2026-12-02, pour l'Acer Iconia A16 Android, saccadé sur la vidéo de Samuel) : réglage
   « Type d'appareil » = Ordinateur ou grand écran (défaut) / Tablette modeste ; ?leger=1 l'active aussi.
   Changer ce réglage recharge la page ; « Valeurs par défaut » le garde. body.mode-leger + carte.js (leger) :
