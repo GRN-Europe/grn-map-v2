@@ -1336,9 +1336,18 @@ body.ecran-vertical .onglets {
 
 body.ecran-vertical .onglets::-webkit-scrollbar { display: none; }
 
+/* Les onglets se partagent la largeur et rétrécissent un peu (marges, puis taille du texte)
+   plutôt que de déborder : sur le 55" de Neuchâtel (polices de Windows), « Océanie » était coupé
+   à droite (2026-12-22). */
+body.ecran-vertical .barre-onglets { padding: 6px; }
+body.ecran-vertical .onglets { gap: 3px; }
+
 body.ecran-vertical .onglet {
   flex: 1 1 auto;
-  padding: 0 12px;
+  min-width: 0;
+  padding: 0 clamp(4px, 1vw, 12px);
+  font-size: clamp(14px, 1.75vw, 17px);
+  text-align: center;
 }
 
 /* Les langues sur 2 colonnes pour profiter de la largeur (1 seule sur un écran étroit) */
