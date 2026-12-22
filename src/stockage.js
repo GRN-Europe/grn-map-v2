@@ -71,7 +71,14 @@ export function codeValide(code, reglages) {
 // Fabrique le lien : adresse de la borne + réglages encodés
 export function lienDeConfiguration(reglages) {
   const json = JSON.stringify(reglages);
-  const encode = btoa(String.fromCharCode(...new TextEncoder().encode(json)));
+  // Octets → texte par morceaux : avec un logo, « String.fromCharCode(...octets) » d'un seul coup
+  // dépasserait le nombre d'arguments permis
+  const octets = new TextEncoder().encode(json);
+  let binaire = '';
+  for (let i = 0; i < octets.length; i += 8192) {
+    binaire += String.fromCharCode(...octets.subarray(i, i + 8192));
+  }
+  const encode = btoa(binaire);
   const adresse = new URL(window.location.href);
   adresse.search = '';
   adresse.hash = '';

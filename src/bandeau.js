@@ -9,10 +9,12 @@
 import { langue, quandLaLangueChange } from './traductions.js';
 import { appliquerPolice } from './polices.js';
 
-// Taille maximale du logo une fois préparé (en pixels) : assez pour un écran de borne,
-// assez petit pour tenir dans le lien de configuration
-const LOGO_HAUTEUR_MAX = 160;
-const LOGO_LARGEUR_MAX = 480;
+// Taille maximale du logo une fois préparé (en pixels). Le bandeau l'affiche au plus en
+// 92 × 340 points (styles.css, .bandeau-logo) ; un grand écran 4K en met 2 à 3 pixels par point :
+// on garde donc 3 fois plus de pixels, sinon le logo est flou (55" de Neuchâtel, 2026-12-22 :
+// l'ancienne limite de 160 px de haut donnait un logo pixelisé).
+const LOGO_HAUTEUR_MAX = 92 * 3;
+const LOGO_LARGEUR_MAX = 340 * 3;
 
 export function creerBandeau({ quandHauteurChange }) {
   const element = document.getElementById('bandeau');
@@ -60,7 +62,7 @@ export function phraseDansLaLangue(phrases = {}, code) {
 // Prépare un logo choisi dans les réglages (PNG, JPG, SVG ou PDF) :
 // 1. les marges vides autour du dessin sont rognées (beaucoup de logos en ont de grandes,
 //    ce qui les rendrait minuscules dans le bandeau) ;
-// 2. il est réduit et converti en PNG, puis renvoyé sous forme de texte (« data URL »)
+// 2. il est réduit et converti en image (WebP, sinon PNG), puis renvoyé sous forme de texte (« data URL »)
 //    pour être enregistré sur l'appareil et inclus dans le lien de configuration.
 export async function preparerLogo(fichier) {
   const estUnPdf = fichier.type === 'application/pdf' || /\.pdf$/i.test(fichier.name);
@@ -74,8 +76,21 @@ function lireImage(fichier) {
     const image = new Image();
     image.onload = () => {
       URL.revokeObjectURL(adresse);
-      // Certains SVG n'indiquent pas leur taille : on prend alors une taille par défaut
-      resoudre({ dessin: image, largeur: image.naturalWidth || 300, hauteur: image.naturalHeight || 100 });
+      const estUnSvg = fichier.type === 'image/svg+xml' || /\.svg$/i.test(fichier.name);
+      if (!estUnSvg) {
+        resoudre({ dessin: image, largeur: image.naturalWidth, hauteur: image.naturalHeight });
+        return;
+      }
+      // Un SVG est un dessin sans pixels : on le dessine assez grand pour rester net.
+      // Certains SVG n'indiquent pas leur taille : on prend alors une taille par défaut.
+      const largeurSvg = image.naturalWidth || 300;
+      const hauteurSvg = image.naturalHeight || 100;
+      const agrandi = Math.max(1, 2400 / Math.max(largeurSvg, hauteurSvg));
+      const toile = document.createElement('canvas');
+      toile.width = Math.round(largeurSvg * agrandi);
+      toile.height = Math.round(hauteurSvg * agrandi);
+      toile.getContext('2d').drawImage(image, 0, 0, toile.width, toile.height);
+      resoudre({ dessin: toile, largeur: toile.width, hauteur: toile.height });
     };
     image.onerror = () => {
       URL.revokeObjectURL(adresse);
@@ -95,7 +110,7 @@ async function premierePageDuPdf(fichier) {
   const document = await pdfjs.getDocument({ data: await fichier.arrayBuffer() }).promise;
   const page = await document.getPage(1);
   // Assez grand pour que le logo reste net une fois les marges de la page enlevées
-  const echelle = 2400 / Math.max(page.getViewport({ scale: 1 }).width, page.getViewport({ scale: 1 }).height);
+  const echelle = 4000 / Math.max(page.getViewport({ scale: 1 }).width, page.getViewport({ scale: 1 }).height);
   const vue = page.getViewport({ scale: echelle });
   const toile = window.document.createElement('canvas');
   toile.width = Math.round(vue.width);
@@ -114,17 +129,28 @@ function recadrerLogo({ dessin, largeur, hauteur }) {
   const contexte = travail.getContext('2d', { willReadFrequently: true });
   contexte.drawImage(dessin, 0, 0, travail.width, travail.height);
 
-  const cadre = cadreDuDessin(contexte, travail.width, travail.height);
+  const reduit = cadreDuDessin(contexte, travail.width, travail.height);
+  // Le cadre est cherché sur le dessin réduit, mais le logo est découpé dans le dessin d'origine,
+  // en pleine résolution (sinon un petit logo au milieu d'une page de PDF devenait flou)
+  const marge = 1 / echelleTravail;
+  const cadre = {
+    x: Math.max(0, Math.floor(reduit.x * marge)),
+    y: Math.max(0, Math.floor(reduit.y * marge)),
+    largeur: Math.min(largeur, Math.ceil(reduit.largeur * marge)),
+    hauteur: Math.min(hauteur, Math.ceil(reduit.hauteur * marge)),
+  };
 
-  // Réduction finale à la taille du bandeau
+  // Réduction finale à la taille du bandeau (jamais agrandi : ce serait flou de toute façon)
   const echelle = Math.min(1, LOGO_HAUTEUR_MAX / cadre.hauteur, LOGO_LARGEUR_MAX / cadre.largeur);
   const toile = document.createElement('canvas');
   toile.width = Math.max(1, Math.round(cadre.largeur * echelle));
   toile.height = Math.max(1, Math.round(cadre.hauteur * echelle));
-  toile.getContext('2d').drawImage(
-    travail, cadre.x, cadre.y, cadre.largeur, cadre.hauteur, 0, 0, toile.width, toile.height,
-  );
-  return toile.toDataURL('image/png');
+  const final = toile.getContext('2d');
+  final.imageSmoothingQuality = 'high';
+  final.drawImage(dessin, cadre.x, cadre.y, cadre.largeur, cadre.hauteur, 0, 0, toile.width, toile.height);
+  // WebP : bien plus léger que le PNG (le logo va dans le lien de configuration), transparence
+  // gardée. Un navigateur qui ne sait pas l'écrire renvoie du PNG à la place.
+  return toile.toDataURL('image/webp', 0.92);
 }
 
 // Trouve le rectangle qui contient le dessin, en ignorant les marges du fond.
