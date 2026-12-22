@@ -1308,6 +1308,39 @@ body.ecran-vertical .panneau-pays {
   box-shadow: 0 -6px 24px rgba(0, 0, 0, 0.35);
 }
 
+/* Rangée du haut sur une seule ligne compacte (essai sur l'écran de 55" de Neuchâtel, 2026-12-22 :
+   le zoom empilé au-dessus des onglets prenait trop de place et les onglets tombaient sur la carte).
+   Boutons + et − côte à côte à gauche, onglets qui se partagent le reste de la largeur, sans
+   barre de défilement. */
+body.ecran-vertical .haut {
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+}
+
+body.ecran-vertical .boutons-zoom { flex-direction: row; }
+
+body.ecran-vertical .boutons-zoom button + button {
+  border-top: 0;
+  border-left: 1px solid #d5d9de;
+}
+
+body.ecran-vertical .barre-onglets {
+  justify-self: stretch;
+  max-width: none;
+}
+
+body.ecran-vertical .onglets {
+  flex: 1;
+  scrollbar-width: none;         /* les onglets tiennent sur la ligne : pas de barre grise */
+}
+
+body.ecran-vertical .onglets::-webkit-scrollbar { display: none; }
+
+body.ecran-vertical .onglet {
+  flex: 1 1 auto;
+  padding: 0 12px;
+}
+
 /* Les langues sur 2 colonnes pour profiter de la largeur (1 seule sur un écran étroit) */
 body.ecran-vertical .liste-langues {
   display: grid;

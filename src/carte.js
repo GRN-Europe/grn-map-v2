@@ -291,6 +291,9 @@ export function creerCarte({ svgElement, coucheDrapeaux, donnees, quandPaysTouch
   // (et sa « largeur » à droite vaut 0). Sur un écran horizontal, c'est l'inverse.
   let largeurPanneauMesuree = 0;
   let hauteurPanneauMesuree = 0;
+  // Écran vertical : bas de la rangée du haut (zoom et onglets), pour que la carte et le pays
+  // touché se placent dessous et non derrière elle (0 sur un écran horizontal)
+  let hautCommandes = 0;
   const largeurPanneau = () => largeurPanneauMesuree;
   function mesurerPanneau() {
     const essai = document.createElement('div');
@@ -301,6 +304,8 @@ export function creerCarte({ svgElement, coucheDrapeaux, donnees, quandPaysTouch
     essai.remove();
     largeurPanneauMesuree = width;
     hauteurPanneauMesuree = height;
+    const rangeeDuHaut = document.querySelector('.haut');
+    hautCommandes = height > 0 && rangeeDuHaut ? rangeeDuHaut.offsetTop + rangeeDuHaut.offsetHeight : 0;
   }
 
   let largeur = 0;
@@ -335,10 +340,10 @@ export function creerCarte({ svgElement, coucheDrapeaux, donnees, quandPaysTouch
       // Écran vertical : le monde entier serait une petite bande au milieu. On l'agrandit pour
       // qu'il occupe la hauteur laissée libre par le panneau des langues (on glisse au doigt
       // pour voir le reste : la carte fait le tour du monde), centré sur l'écran.
-      projection.fitHeight(hauteur - hauteurPanneauMesuree, toutLeMonde);
+      projection.fitHeight(hauteur - hauteurPanneauMesuree - hautCommandes, toutLeMonde);
       const [[g, h], [d, b]] = chemin.bounds(toutLeMonde);
       const [tx, ty] = projection.translate();
-      projection.translate([tx + largeur / 2 - (g + d) / 2, ty + hauteur / 2 - (h + b) / 2]);
+      projection.translate([tx + largeur / 2 - (g + d) / 2, ty + (hautCommandes + hauteur) / 2 - (h + b) / 2]);
     }
 
     formes.attr('d', (p) => chemin(p.entite));
@@ -444,7 +449,10 @@ export function creerCarte({ svgElement, coucheDrapeaux, donnees, quandPaysTouch
     const pays = drapeaux.find((d) => d.code === code);
     if (!pays) return;
     const transformation = zoomTransform(cadreElement);
-    const centreVisible = [(largeur - largeurPanneau()) / 2, (hauteur - hauteurPanneauMesuree) / 2];
+    const centreVisible = [
+      (largeur - largeurPanneau()) / 2,
+      (hautCommandes + hauteur - hauteurPanneauMesuree) / 2, // entre la rangée du haut et le panneau
+    ];
     const tour = tourLePlusProche(transformation, pays.position[0], centreVisible[0]);
     const [x, y] = transformation.apply([pays.position[0] + tour * largeurMonde, pays.position[1]]);
     // (en haut et en bas, la carte ne dépasse pas ses bords : le pays s'en approche au mieux)
