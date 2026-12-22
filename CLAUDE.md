@@ -193,3 +193,5 @@
   à la fin de styles.css : panneau des langues en bas (--hauteur-panneau-pays, 2 colonnes), grande
   fenêtre QR, veille : diaporama 2/3 en haut sous le bandeau (images en entier, object-fit: contain), mini-carte 1/3 dessous. carte.js : fitHeight au-dessus du panneau,
   le pays touché se place au milieu de la partie visible. « Valeurs par défaut » garde l'orientation.
+  2026-12-22 (55" de Neuchâtel) : rangée du haut sur une ligne (+ / − côte à côte, onglets sans barre de
+  défilement) ; carte.js (hautCommandes) place la carte et le pays touché sous cette rangée.
