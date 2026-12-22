@@ -1,6 +1,6 @@
 // Textes de l'interface en néerlandais.
 // Traduction préparée par Claude, relue le 2026-12-21 par une personne de langue maternelle néerlandaise
-// (12 corrections ; la clé « appareil » n'existe que sur la branche acer-16).
+// (12 corrections ; la clé « appareil » n’existe que sur la branche acer-16), puis le 2026-12-22 par une deuxième personne (13 corrections : vouvoiement « uw », « touchscreen » au lieu de « zuil »…).
 
 import pays from 'i18n-iso-countries/langs/nl.json'; // noms des pays en néerlandais
 
@@ -20,10 +20,10 @@ export default {
     aucuneLangue: 'Voor dit land is er geen taal opgenomen.',
     diaspora: 'anderstalig',
     // Panneau d'un pays ({n} est remplacé par le nombre)
-    choisissezLangue: 'Kies de taal van je hart',
-    languesNatives: '{n} stammentalen',
-    uneLangueNative: '1 nationale taal',
-    afficherDiaspora: 'Toont ook de talen van immigranten',
+    choisissezLangue: 'Kies de taal van uw hart',
+    languesNatives: '{n} landstalen',
+    uneLangueNative: '1 landstaal',
+    afficherDiaspora: 'Toon ook de talen van immigranten',
     fermerPanneau: 'Paneel sluiten',
     // Fenêtre du QR code
     scannez: 'Scan met uw telefoon om te luisteren',
@@ -34,7 +34,7 @@ export default {
     toujoursLaQuestion: 'Bent u er nog?',
     retourDansSecondes: 'Terug naar de kaart over {n} s',
     toujoursLa: 'Ik ben er nog',
-    suiteTelephone: '📱 Video’s: ga verder op je telefoon', // barre de l’écran 5fish, à côté du petit QR code
+    suiteTelephone: '📱 Video’s: ga verder op uw telefoon', // barre de l’écran 5fish, à côté du petit QR code
     recherche: 'Zoeken',
     rechercheIndication: 'Zoek een taal of een land…',
     aucunResultat: 'Geen resultaten.',
@@ -44,23 +44,23 @@ export default {
     veilleBulle: 'Het goede nieuws in jouw taal – hier!', // bulle à côté de la mini-carte de l’écran d’accueil
     reglages: 'Instellingen',
     // Écran des réglages
-    reglagesTitre: 'Instellingen van de zuil',
+    reglagesTitre: 'Touchscreen-instellingen',
     reglagesSousTitre: 'Deze instellingen worden op dit apparaat opgeslagen.',
     codeAcces: 'Toegangscode',
     valider: 'Bevestigen',
     codeIncorrect: 'Onjuiste code.',
-    langueInterface: 'Taal van de zuil',
+    langueInterface: 'Taal van de touchscreen',
     orientationEcran: 'Schermoriëntatie',
     orientationHorizontal: 'Horizontaal (liggend)',
     orientationVertical: 'Verticaal (staand)',
     dureeImage: 'Duur van elke afbeelding van de diavoorstelling (seconden)',
     inactivite: 'Terug naar de diavoorstelling na inactiviteit (seconden)',
     retour5fish: 'Terug naar de kaart vanaf de GRN-website (seconden)',
-    retour5fishAide: '0 = niet automatisch terug.',
+    retour5fishAide: '0 = keer niet automatisch terug.',
     imagesDiaporama: 'Afbeeldingen van de diavoorstelling',
     diaporamaOrigine: 'Oorspronkelijke diavoorstelling, {n} afbeeldingen.',
     diaporamaPdf: 'PDF ‘{nom}’, {n} afbeeldingen, geladen op {date}.',
-    pdfAide: 'Eén pagina van de PDF = één afbeelding. Liggend formaat 16:9 aanbevolen.',
+    pdfAide: 'Eén pdf-pagina = één afbeelding. Liggend formaat 16:9 aanbevolen.',
     chargerPdf: 'Een PDF laden',
     boutonDiaporamaOrigine: 'Oorspronkelijke diavoorstelling',
     pdfEnCours: 'PDF wordt gelezen…',
@@ -89,7 +89,7 @@ export default {
     majTitre: 'Bijwerken',
     majVersion: 'Versie van {date}',
     majVersionEssai: 'Testversie van {date}',
-    versionEssai: 'Testversie: niet voor de zuilen',
+    versionEssai: 'Testversie: niet voor de touchscreens',
     majBouton: 'Bijwerken',
     majVerification: 'Zoeken naar een nieuwe versie…',
     majTelechargement: 'De nieuwe versie wordt gedownload…',
@@ -103,13 +103,13 @@ export default {
     fermer: 'Sluiten',
     // Écran « Code d’accès » (activation de l’appareil)
     activationTitre: 'Toegangscode',
-    activationTexte: 'Voer de toegangscode in die u van GRN Europa hebt gekregen.',
+    activationTexte: 'Voer de toegangscode in die u van GRN Europa heeft ontvangen.',
     activer: 'Activeren',
     activationEnCours: 'Bezig met controleren…',
-    activationInconnu: 'Onbekende code. Controleer de code van GRN Europa.',
+    activationInconnu: 'Onbekende code. Controleer de code die u van GRN Europa heeft ontvangen.',
     activationDejaUtilise: 'Deze code wordt al op een ander apparaat gebruikt. Neem contact op met GRN Europa.',
     activationDesactive: 'Deze code is gedeactiveerd. Neem contact op met GRN Europa.',
-    activationHorsLigne: 'Geen internetverbinding. Voor de activering is maar één keer internet nodig.',
+    activationHorsLigne: 'Geen internetverbinding. Voor de activering is internet eenmalig vereist.',
     logoAria: 'Global Recordings Network — grneu.org',
   },
 };
