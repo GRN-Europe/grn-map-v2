@@ -310,6 +310,20 @@ export function creerCarte({ svgElement, coucheDrapeaux, donnees, quandPaysTouch
 
   let largeur = 0;
   let hauteur = 0;
+
+  // Limites du glissement : sans limite à gauche ni à droite (la carte fait le tour du monde) ;
+  // en haut et en bas, la carte entière, et au minimum l'écran. Écran vertical : le haut de la
+  // carte peut descendre sous la rangée du haut, et, tant que le panneau des langues est ouvert,
+  // le bas de la carte peut monter au-dessus de lui (pour y amener un pays du sud).
+  let hautDuMonde = 0;
+  let basDuMonde = 0;
+  let panneauOuvert = false;
+  function limiterGlissement() {
+    comportementZoom.translateExtent([
+      [-Infinity, Math.min(0, hautDuMonde - hautCommandes)],
+      [Infinity, Math.max(hauteur, basDuMonde + (panneauOuvert ? hauteurPanneauMesuree : 0))],
+    ]);
+  }
   let regionActuelle = 'monde';
 
   // Calcule la taille de la carte pour remplir la zone disponible
@@ -358,14 +372,10 @@ export function creerCarte({ svgElement, coucheDrapeaux, donnees, quandPaysTouch
     largeurMonde = 2 * Math.PI * projection.scale();
     groupePays.attr('transform', null); // l'original et les copies seront replacés par placerOriginal
 
-    // Limites du glissement : sans limite à gauche ni à droite (la carte fait le tour du monde) ;
-    // en haut et en bas, la carte entière, et au minimum l'écran. Écran vertical : le bas de la
-    // carte peut aussi monter au-dessus du panneau des langues (pour y amener un pays du sud).
     const [[, y0], [, y1]] = chemin.bounds(toutLeMonde);
-    comportementZoom.translateExtent([
-      [-Infinity, Math.min(0, y0)],
-      [Infinity, Math.max(hauteur, y1 + hauteurPanneauMesuree)],
-    ]);
+    hautDuMonde = y0;
+    basDuMonde = y1;
+    limiterGlissement();
     allerA(regionActuelle, false);
     if (paysSelectionne) selectionnerPays(paysSelectionne); // tracés recalculés : calque aussi
   }
@@ -448,6 +458,8 @@ export function creerCarte({ svgElement, coucheDrapeaux, donnees, quandPaysTouch
   function montrerAGaucheDuPanneau(code) {
     const pays = drapeaux.find((d) => d.code === code);
     if (!pays) return;
+    panneauOuvert = true;
+    limiterGlissement();
     const transformation = zoomTransform(cadreElement);
     const centreVisible = [
       (largeur - largeurPanneau()) / 2,
@@ -461,6 +473,18 @@ export function creerCarte({ svgElement, coucheDrapeaux, donnees, quandPaysTouch
       (centreVisible[0] - x) / transformation.k,
       (centreVisible[1] - y) / transformation.k,
     );
+  }
+
+  // Panneau d'un pays fermé : sur un écran vertical, la carte avait pu monter au-dessus du
+  // panneau ; elle redescend pour ne pas laisser une grande bande vide en bas de l'écran
+  // (vidéo de la borne de Neuchâtel, 2026-12-22). translateBy(0, 0) applique les nouvelles limites.
+  function panneauFerme() {
+    if (!panneauOuvert) return;
+    panneauOuvert = false;
+    limiterGlissement();
+    if (hauteurPanneauMesuree > 0) {
+      zoneGestes.transition().duration(DUREE_ANIMATION).call(comportementZoom.translateBy, 0, 0);
+    }
   }
 
   // Boutons + et − : zoome ou dézoome autour du centre de l'écran
@@ -487,7 +511,7 @@ export function creerCarte({ svgElement, coucheDrapeaux, donnees, quandPaysTouch
   // « redimensionner » : à appeler quand la zone de la carte change de taille
   // sans que la fenêtre change (par exemple quand le bandeau d'accueil apparaît)
   return {
-    allerA, zoomer, selectionnerPays, montrerAGaucheDuPanneau, traduire, redimensionner: ajusterTaille,
+    allerA, zoomer, selectionnerPays, montrerAGaucheDuPanneau, panneauFerme, traduire, redimensionner: ajusterTaille,
   };
 }
 

@@ -141,6 +141,7 @@ function fermerPays() {
   panneauPays.fermer();
   carte.selectionnerPays(null);
   document.body.classList.remove('pays-ouvert');
+  carte.panneauFerme(); // écran vertical : la carte redescend (pas de bande vide en bas)
 }
 
 const ecoute = creerEcoute({
