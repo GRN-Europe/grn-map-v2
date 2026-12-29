@@ -1,4 +1,4 @@
-// Textes de l'interface en chinois simplifié (préparés par Claude, à faire relire
+// Textes de l'interface en chinois simplifié (préparés par Claude, relus le 2026-12-29
 // par une personne dont c'est la langue maternelle).
 
 import pays from 'i18n-iso-countries/langs/zh.json'; // noms des pays en chinois
@@ -21,7 +21,7 @@ export default {
     aucuneLangue: '该国家尚无录音语言。',
     diaspora: '海外侨民',
     // Panneau d'un pays ({n} est remplacé par le nombre)
-    choisissezLangue: '请选择您的心灵语言',
+    choisissezLangue: '请选择您的母语',
     languesNatives: '{n} 种本土语言',
     uneLangueNative: '1 种本土语言',
     afficherDiaspora: '同时显示海外侨民语言',

@@ -1,5 +1,5 @@
 // Textes de l'interface en chinois traditionnel (Taïwan, Hong Kong), préparés par Claude,
-// à faire relire par une personne dont c'est la langue maternelle.
+// relus le 2026-12-29 par une personne dont c'est la langue maternelle.
 
 import { nomsDesPaysDuNavigateur } from '../pays.js';
 
@@ -19,7 +19,7 @@ export default {
     retourCarte: '↩ 返回地圖',
     aucuneLangue: '這個國家尚無錄音語言。',
     diaspora: '海外僑民',
-    choisissezLangue: '請選擇您的心靈語言',
+    choisissezLangue: '請選擇您的母語',
     languesNatives: '{n} 種本土語言',
     uneLangueNative: '1 種本土語言',
     afficherDiaspora: '同時顯示海外僑民語言',
