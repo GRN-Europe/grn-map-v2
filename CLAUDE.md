@@ -30,6 +30,11 @@
   adresse officielle https://map.grneu.org (CNAME map chez Hostinger vers Vercel ; ancienne adresse
   https://grn-map-v2.vercel.app). Git en ligne de commande n'est pas installé : les envois se font
   avec GitHub Desktop.
+- RÈGLE (Samuel, 2027-01-01) : deux versions permanentes et séparées de la map.
+  « main » = https://map.grneu.org = toutes les bornes sauf l'Acer. « acer-16 » = uniquement la tablette Acer,
+  utilisée en borne publique (https://grn-map-v2-git-acer-16-grn-europe.vercel.app, adresse à ne pas changer).
+  Ne JAMAIS fusionner acer-16 dans main (ni dans essais, qui va ensuite dans main), ne JAMAIS supprimer ni
+  renommer acer-16. Le sens inverse (essais vers acer-16) reste possible, avec l'accord de Samuel.
 - Plein écran (mode borne) : le bouton ⛶ demande le code pour en sortir ; après une sortie par Échap
   ou geste, le plein écran revient au toucher suivant. Un site ne peut pas bloquer totalement la sortie :
   pour un vrai verrouillage, mode kiosque de l'appareil (Accès guidé iPad, Accès attribué Windows).
