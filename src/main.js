@@ -15,7 +15,6 @@ import { creerBandeau } from './bandeau.js';
 import { creerRecherche } from './recherche.js';
 import { creerPleinEcran } from './plein-ecran.js';
 import { creerActivation } from './activation.js';
-import { afficherEtiquetteEssai } from './essai.js';
 import { lireReglages, appliquerConfigurationDeLAdresse } from './stockage.js';
 
 // Tout le code est bien arrivé : la carte démarre (voir le filet de sécurité dans index.html)
@@ -235,7 +234,7 @@ changerLangue(reglages.langue);
 
 // Code d'accès : tant que l'appareil n'est pas activé, l'écran « Code d'accès » cache la carte
 creerActivation();
-afficherEtiquetteEssai(); // seulement sur la version d'essai
+// Branche acer-16 : pas d'étiquette « Version d'essai », c'est la borne publique Acer (Samuel, 2027-01-01)
 
 bandeau.afficher(reglages);
 choisirRegion('monde');

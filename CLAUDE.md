@@ -218,3 +218,6 @@
   Dézoom « par étapes » sur l'Acer (2026-12-02) : en mode léger, pas de redessin pendant le dézoom tant que
   l'image (qui déborde d'un écran tout autour) couvre encore l'écran (imageCouvreLEcran) ; de l'Europe au
   monde entier : 1 redessin pendant le geste au lieu d'un toutes les 150 ms.
+- Branche acer-16 (2027-01-01) : pas d'étiquette jaune « Version d'essai » (main.js n'appelle plus
+  afficherEtiquetteEssai) ; toujours pas d'écran « Code d'accès ». Barre d'outils Vercel coupée par la variable
+  VERCEL_PREVIEW_FEEDBACK_ENABLED=0 (Vercel, environnement Preview, branche acer-16 seulement).
